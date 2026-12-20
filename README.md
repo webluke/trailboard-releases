@@ -4,6 +4,8 @@
 
 Plan a weekend trip, a launch, or your next project on a board that works offline. Open the app and try the **Outdoor club** example straight away. You only need a server if you want to sync or share a project.
 
+[Support Trailboard on Ko-fi](https://ko-fi.com/webluke)
+
 ## Download 0.1.0-preview.3
 
 **Upgrading from Preview 2?** Install Preview 3 once using the download for your device. Your existing server sign-in, projects and device-only boards stay in place. Close all running copies first. If you host the server, [switch to the Docker image](INSTALL-TrueNAS.md#switch-from-preview-1-or-2). **Preview 1** users should [back up and migrate their accounts](INSTALL-TrueNAS.md#upgrade-from-preview-1) before switching clients.
