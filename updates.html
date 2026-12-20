@@ -65,6 +65,7 @@
       <a href="#update-a-desktop-app">Update a desktop app</a>
       <a href="#update-a-phone-or-tablet">Update a phone or tablet</a>
       <a href="#before-changing-the-server">Before changing the server</a>
+      <a href="#back-up-from-the-docker-host-shell">Back up from the Docker host shell</a>
       <a href="#6-back-up-verify-and-upgrade">Back up, verify and upgrade</a>
       <a href="#pull-an-api-update">Pull an API update</a>
     </nav>
@@ -99,6 +100,8 @@
 <p>On Android, download the <a href="downloads.html#android">signed APK</a> and open it over your existing release. Keep the current installation and local data. Android requires a matching signing certificate.</p>
 <p>Development builds on iPhone require a new signed install. Trailboard has no public App Store or Google Play listing yet.</p>
 <h2 id="before-changing-the-server">Before changing the server</h2>
+<p>For a <a href="server.html#install-via-yaml">TrueNAS dashboard installation</a>, stop the app, snapshot the dataset with the entire <code>postgres</code> directory, then restart the app. Replicate the snapshot to separate storage. Use <strong>Apps → Installed → trailboard → Edit</strong> to change the API version tag. Keep the storage path and PostgreSQL major version unchanged. Verify <code>/health</code> and sync a project after saving.</p>
+<h3 id="back-up-from-the-docker-host-shell">Back up from the Docker host shell</h3>
 <p>Run the backup commands from your Trailboard dataset on the Docker host. Use <code>docker ps</code> to find the PostgreSQL container name. For example, a shell-managed installation usually uses <code>db=trailboard-db-1</code>. A TrueNAS app might use <code>db=ix-trailboard-db-1</code>. Set the <code>db</code> variable to your actual name in the same shell.</p>
 <h2 id="6-back-up-verify-and-upgrade">Back up, verify and upgrade</h2>
 <p>From the dataset, with <code>db</code> set to the correct database container, run a logical backup. Protect dumps as carefully as credentials. They contain board contents and the records that authorize linked devices. A restored backup can restore a previously revoked login.</p>

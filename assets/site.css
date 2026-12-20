@@ -510,6 +510,7 @@ pre, .code-block {
   text-wrap: nowrap;
 }
 pre { max-width: 100%; overflow: auto; tab-size: 2 }
+pre:has(> code.language-yaml) { max-height: min(52vh, 31rem) }
 .code-block { padding: 0; display: flex; gap: 4px; align-items: flex-start }
 .code-block pre { margin: 0; flex: 1; border-radius: 14px 0 0 14px }
 .code-block button {

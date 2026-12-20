@@ -62,6 +62,8 @@
   <aside class="toc">
     <nav aria-label="On this page">
       <p class="eyebrow">On this page</p>
+      <a href="#install-via-yaml">Install via YAML</a>
+      <a href="#connect-your-proxy-and-first-device">Connect your proxy and first device</a>
       <a href="#linux-docker-compose">Linux Docker Compose</a>
       <a href="#1-choose-the-storage-location">TrueNAS · Choose the storage location</a>
       <a href="#2-install-the-two-services">TrueNAS · Install the two services</a>
@@ -80,16 +82,125 @@
   <article class="prose" aria-label="Docker &amp; TrueNAS instructions">
     <div class="notice">
       <strong>For a new x86-64 server</strong>
-      <p>Choose <a href="#linux-docker-compose">Linux with Docker Compose</a> or <a href="#1-choose-the-storage-location">TrueNAS SCALE 24.10 or newer</a>. Both run the Trailboard API and PostgreSQL 17. Your board opens in the app. A 404 at the API root is normal.</p>
+      <p>On TrueNAS SCALE 24.10 or newer with an existing proxy, <a href="#install-via-yaml">install via YAML</a> from the dashboard. For <a href="#linux-docker-compose">Linux Docker Compose</a> or the <a href="#1-choose-the-storage-location">TrueNAS archive method</a>, use the server files and checksums.</p>
       <p>Already running a server? Use the <a href="updates.html#before-changing-the-server">upgrade steps</a>.</p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-server-linux-x64.tar.gz"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <a class="button primary" href="trailboard.yaml" download><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>TrueNAS YAML</a>
+        <a class="button secondary" href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-server-linux-x64.tar.gz"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Server files</a>
         <a class="button secondary" href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>SHA256SUMS</a>
       </div>
     </div>
-    <h2 id="linux-docker-compose">Linux Docker Compose</h2>
+    <h2 id="install-via-yaml">Install via YAML</h2>
+<p>Use this method for a <strong>fresh TrueNAS SCALE 24.10+ installation</strong> on x86-64 with an existing HTTPS proxy or tunnel on another machine. TrueNAS pulls the public <a href="https://github.com/users/webluke/packages/container/package/trailboard-api" rel="noreferrer">Trailboard API image</a> and PostgreSQL 17. No terminal, server archive, GitHub sign-in or tunnel token is required on the NAS.</p>
+<ol>
+<li><strong>Choose storage.</strong> Select an Apps pool if prompted. Choose an empty, private location such as <code>/mnt/tank/apps/trailboard</code>. For separate snapshots, create a <strong>Generic</strong> dataset with POSIX permissions under <strong>Datasets</strong> first. Keep it off SMB and NFS shares.</li>
+<li><strong>Open <a href="https://apps.truenas.com/managing-apps/installing-custom-apps/" rel="noreferrer">Apps → Discover Apps → ⋮ → Install via YAML</a></strong> and name the app <code>trailboard</code>. Paste the complete YAML. Replace <code>/mnt/tank/apps/trailboard</code> with your location, keeping the final <code>/postgres</code>.</li>
+<li><strong>Save and wait for both containers to become healthy.</strong> TrueNAS creates the storage directory on first start. PostgreSQL generates two random passwords. The API uses a separate database account without superuser privileges. Docker publishes API port 5188 on the NAS interfaces. PostgreSQL stays private.</li>
+</ol>
+<p><a href="trailboard.yaml">Open the YAML file</a> · <a href="https://github.com/webluke/trailboard-releases/blob/main/trailboard.yaml" rel="noreferrer">View on GitHub</a></p>
+<pre tabindex="0"><code class="language-yaml"># Fresh Trailboard install with a separate HTTPS proxy or tunnel.
+# Replace /mnt/tank/apps/trailboard with your private dataset path.
+# Point your proxy at http://NAS-LAN-IP:5188 and keep this HTTP port off the internet.
+# Keep the postgres directory private. It holds both the database and its passwords.
+volumes:
+  appkey: {}
+
+networks:
+  database:
+    internal: true
+  edge: {}
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    networks: [database]
+    environment:
+      POSTGRES_DB: trailboard
+      PGDATA: /var/lib/postgresql/data/pgdata
+      POSTGRES_PASSWORD_FILE: /var/lib/postgresql/data/db-admin
+    volumes:
+      - /mnt/tank/apps/trailboard/postgres:/var/lib/postgresql/data
+      - appkey:/appkey
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        cd /var/lib/postgresql/data
+        if [ ! -s pgdata/PG_VERSION ]; then
+          if [ -e PG_VERSION ] || [ -e db-app ] || [ -e db-admin ] || [ -e /appkey/password ]; then
+            echo 'Incomplete database storage. Check the original postgres directory.' &gt;&amp;2
+            exit 1
+          fi
+          (umask 077
+           head -c 48 /dev/urandom | base64 &gt; db-admin
+           head -c 48 /dev/urandom | base64 &gt; db-app)
+          chown postgres:postgres db-admin db-app
+          cat &gt; /docker-entrypoint-initdb.d/10-trailboard.sql &lt;&lt;'SQL'
+        \set app_password `cat /var/lib/postgresql/data/db-app`
+        CREATE ROLE trailboard LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+        ALTER DATABASE trailboard OWNER TO trailboard;
+        SQL
+        fi
+        if [ ! -s db-admin ] || [ ! -s db-app ]; then
+          echo 'Restore the original db-admin and db-app files for this database.' &gt;&amp;2
+          exit 1
+        fi
+        install -m 0444 db-app /appkey/password.new
+        mv -f /appkey/password.new /appkey/password
+        exec docker-entrypoint.sh postgres
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "trailboard"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    image: ghcr.io/webluke/trailboard-api:1.0.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Trailboard: "Host=db;Database=trailboard;Username=trailboard"
+      Trailboard__DatabasePasswordFile: /appkey/password
+    volumes:
+      - appkey:/appkey:ro
+    networks:
+      database: {}
+      edge:
+        aliases: [trailboard-api]
+    ports:
+      - "5188:8080"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3&lt;&gt;/dev/tcp/127.0.0.1/8080
+          printf 'GET /health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' &gt;&amp;3
+          grep -q '^HTTP/1.1 200 ' &lt;&amp;3
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+</code></pre>
+<h3 id="connect-your-proxy-and-first-device">Connect your proxy and first device</h3>
+<ol>
+<li>Any device that can reach the NAS on TCP 5188 can reach the API. Keep the HTTP connection on a trusted network, block direct internet access to this port and use HTTPS for clients. Reserve a stable NAS LAN address.</li>
+<li>Point a dedicated hostname such as <code>boards.example.com</code> at <strong><code>http://192.168.1.50:5188</code></strong>, substituting the NAS IP. In <a href="https://developers.cloudflare.com/tunnel/get-started/" rel="noreferrer">Cloudflare</a>, open <strong>Networking → Tunnels → your existing tunnel → Routes → Add route → Published application</strong>. Choose <strong>HTTP</strong>, enter <code>192.168.1.50:5188</code> and leave the path blank. Other proxies should forward all paths, HTTP methods and the Authorization header. Disable caching and browser login challenges for this hostname.</li>
+<li>Visit <code>https://boards.example.com/health</code> using your hostname. Expect HTTP 200. A blank page is normal. Under <strong>Apps → Installed → trailboard → Workloads</strong>, open <strong>api → View Logs</strong> and find the latest <strong>Trailboard first admin code</strong>. Keep this 12-character code private. An API restart replaces an unused code.</li>
+<li>In Trailboard, open <strong>Settings → Workspace account</strong>, enter the base address <code>https://boards.example.com</code> and the code, then choose <strong>Connect</strong>. Choose your username and display name. Use <strong>Server users</strong> to invite others.</li>
+</ol>
+<p><strong>Backups and updates.</strong> Keep the entire <code>postgres</code> folder together, including <code>pgdata</code>, <code>db-admin</code> and <code>db-app</code>. For a cold backup, stop the app in TrueNAS, snapshot the dataset, start the app and replicate the snapshot to separate storage. To update, edit the same app and change the version on the <code>ghcr.io/webluke/trailboard-api</code> image line. Preserve the path, IP and PostgreSQL major version.</p>
+<p>This completes the dashboard installation. The archive instructions below are a separate setup method.</p>
+<h2 id="linux-docker-compose">Linux Docker Compose</h2>
 <p>For a <strong>fresh Linux x64 Docker Compose installation</strong>, place the server archive and <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS" rel="noreferrer">SHA256SUMS</a> in an empty, private directory. Run these commands there in Bash with Docker Compose v2, OpenSSL and curl installed. The archive contains the setup scripts and Compose files. Docker downloads the compiled Trailboard API and PostgreSQL images on first startup.</p>
 <pre tabindex="0"><code class="language-bash">archive=Trailboard-1.0.0-server-linux-x64.tar.gz
 awk -v f="$archive" '$2 == f {print}' SHA256SUMS | sha256sum --check - &amp;&amp;

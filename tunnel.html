@@ -81,7 +81,7 @@
   <article class="prose" aria-label="HTTPS tunnel instructions">
     <div class="notice">
       <strong>Start with a working server</strong>
-      <p>Install <a href="server.html">Docker or TrueNAS</a> first. Check <a href="accounts.html#3-find-the-first-admin-code">local health and login responses</a> before making your API public. A tunnel is optional when you use only the Docker host.</p>
+      <p>Using the dashboard YAML with a separate proxy? Follow <a href="server.html#connect-your-proxy-and-first-device">Connect your proxy and first device</a>. The steps below use the <a href="server.html#1-choose-the-storage-location">server archive</a> and its loopback port.</p>
     </div>
     <h2 id="4-connect-a-tunnel">Connect a tunnel</h2>
 <p>Use a domain you control in Cloudflare DNS and choose a dedicated hostname, such as <code>boards.example.com</code>. A published route makes the API reachable on the internet. Keep the NAS administration UI, SSH and database private. No inbound port forwarding is needed. For restrictive firewalls check <a href="https://developers.cloudflare.com/tunnel/configuration/" rel="noreferrer">Cloudflare's outbound requirements</a> including TCP and UDP 7844.</p>

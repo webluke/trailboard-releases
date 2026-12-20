@@ -305,11 +305,16 @@
     <div>
       <p class="eyebrow">Optional · Linux x64</p>
       <h2>Host your own server</h2>
-      <p>Download both files into a private directory. The archive contains the Docker Compose and setup files. Docker pulls the API and PostgreSQL images when you start the server.</p>
-      <div class="actions"><a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-server-linux-x64.tar.gz" class="button primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <p>Using TrueNAS and a separate HTTPS proxy? <a href="server.html#install-via-yaml">Copy the YAML</a> into the Apps dashboard. For a shell installation, download the server files and checksums together.</p>
+      <div class="actions">
+        <a class="button primary" href="trailboard.yaml" download><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>TrueNAS YAML</a>
+        <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-server-linux-x64.tar.gz" class="button primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Server files <span>10 KB</span></a>
-<a class="button secondary" href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>SHA256SUMS</a></div>
+
+        <a class="button secondary" href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>SHA256SUMS</a>
+      </div>
       <div class="link-row">
         <a href="server.html">Docker &amp; TrueNAS guide <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
