@@ -33,14 +33,14 @@ This completes the dashboard installation. The archive instructions below are a 
 2. Open [Trailboard releases](https://github.com/webluke/trailboard-releases/releases) and download **the server archive and SHA256SUMS** from the same release. Copy only these two files into the dataset. The automatic source archives contain the public guides and screenshots. The example mount point is `/mnt/tank/apps/trailboard`. Replace it with your actual path. If you already use SSH on your private network, run this from the download folder on your computer, replacing the username, NAS hostname and path.
 
    ```sh
-   scp Trailboard-1.0.0-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
+   scp Trailboard-1.0.1-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
    ```
 
 3. Open a Bash shell on the NAS with permission to manage Docker and this dataset. Use the same administrator throughout. Verify the archive before extraction. Stop on any error. These commands are for a fresh install.
 
 ```bash
 cd /mnt/tank/apps/trailboard
-archive=Trailboard-1.0.0-server-linux-x64.tar.gz
+archive=Trailboard-1.0.1-server-linux-x64.tar.gz
 awk -v f="$archive" '$2 == f {print}' SHA256SUMS | sha256sum --check - &&
   test ! -e server &&
   (umask 022 && tar --no-same-owner -xzf "$archive") &&
@@ -118,7 +118,9 @@ Invites, resets and personal links use eight characters. For example, `K7RM-9WDX
 1. An admin opens **Settings → Server users → Invite user**. Enter a name, username or both. Choose **Create invite** when the person is ready. Share the server’s HTTPS address and the **8-character code** privately. If you used `127.0.0.1` on the host, give them the public HTTPS address instead.
 2. The recipient has **30 minutes** to open **Settings → Workspace account**, enter the address and code and choose **Connect**. This is the approval step. There is no public registration, password or invitation email. Anyone who joins can create their own projects and boards.
 3. A project owner opens a board, selects **Members**, searches by name or username, chooses **Find → Select → Add member**, or enters the exact username and chooses **Add member**. Owners can add a person while their invitation is pending. Members can edit all boards in the project. For a local project, confirm the copy to the server first. The original stays on the device. Finding or adding people syncs any pending changes.
-4. The recipient chooses **Sync now** to see shared projects. Sync is manual. Removing someone stops future access to that project. It cannot wipe an offline copy.
+4. The recipient sees the shared project on the next sync. For immediate access, choose **Settings → Workspace account → Sync now**. Removing someone stops future access to that project. It cannot wipe an offline copy.
+
+**Automatic sync** is enabled by default on each linked device. It runs when you open or return to the app, 3 seconds after your last saved change, every 30 seconds while open, and when you reconnect. Offline edits stay on the device until a sync succeeds. Use **Settings → Workspace account** to turn automatic sync off on that device. No server configuration is required. Older apps without this option can still use **Sync now**.
 
 **Another admin** can help with accounts. Select someone else in **Settings → Server users → Make admin** and confirm. Ask them to sync once to refresh the menu. Use **Remove admin** to undo it. Admins can change other admins and reset their access, so choose people you trust. Direct project access still comes from ownership or membership.
 
