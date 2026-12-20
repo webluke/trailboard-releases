@@ -1,8 +1,11 @@
 # Install Trailboard on TrueNAS SCALE
 
-This guide uses the **server release archive** on a Docker-based x86-64 TrueNAS system (24.10 or newer). The NAS runs the sync API and PostgreSQL 17. The optional Cloudflare connector is only needed if you want a new tunnel. The board itself runs in the desktop or mobile app. A browser opening the API root can show a normal 404.
+This guide is for an x86-64 TrueNAS SCALE system using Docker (24.10 or newer). The two services are the [Trailboard API image](https://github.com/users/webluke/packages/container/package/trailboard-api) and PostgreSQL 17. You can add a Cloudflare connector for remote access. The board runs in the desktop or mobile app. A 404 when visiting the API root in a browser is normal.
 
-**Already running Trailboard?** [Upgrade from Preview 1](#upgrade-from-preview-1) before connecting the new clients. To invite someone on Preview 2, go to [Add a user and share a project](#add-a-user-and-share-a-project).
+- **New server** — Start at [step 1](#1-choose-the-storage-location). Put the two downloaded files on the NAS once.
+- **Preview 1 or 2** — [Switch to the container image](#switch-from-preview-1-or-2) once. Keep your database, secrets and hostname.
+- **Preview 3 and later** — [Pull an API update](#pull-an-api-update). No new server archive is needed for an ordinary image update.
+- **Adding someone** — An admin can [create an invite](#add-a-user-and-share-a-project) in Trailboard.
 
 ## 1. Choose the storage location
 
@@ -10,14 +13,14 @@ This guide uses the **server release archive** on a Docker-based x86-64 TrueNAS 
 2. Open [Trailboard releases](https://github.com/webluke/trailboard-releases/releases) and download **the server archive and SHA256SUMS** from the same release. Copy only these two files into the dataset. The automatic source archives contain the public guides and screenshots. The example mount point is `/mnt/tank/apps/trailboard`. Replace it with your actual path. If you already use SSH on your private network, run this from the download folder on your computer, replacing the username, NAS hostname and path.
 
    ```sh
-   scp Trailboard-0.1.0-preview.2-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
+   scp Trailboard-0.1.0-preview.3-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
    ```
 
 3. Open a Bash shell on the NAS with permission to manage Docker and this dataset. Use the same administrator throughout. Verify the archive before extraction. Stop on any error. These commands are for a fresh install.
 
 ```bash
 cd /mnt/tank/apps/trailboard
-archive=Trailboard-0.1.0-preview.2-server-linux-x64.tar.gz
+archive=Trailboard-0.1.0-preview.3-server-linux-x64.tar.gz
 awk -v f="$archive" '$2 == f {print}' SHA256SUMS | sha256sum --check - &&
   test ! -e server &&
   (umask 022 && tar --no-same-owner -xzf "$archive") &&
@@ -28,8 +31,8 @@ The installer uses the actual directory above `server/` to fill in the absolute 
 
 | Path under the dataset | Purpose | During an update |
 | --- | --- | --- |
-| `server/api/` | Compiled API loaded read-only by the Microsoft ASP.NET runtime image | Replace with the new release |
-| `server/*.sh`, `server/*.yaml` | Setup, initialization and Compose definitions | Regenerate local YAML and reapply any edits |
+| Docker image cache | Compiled Trailboard API downloaded by Docker | Pull the new image and recreate the API |
+| `server/*.sh`, `server/*.yaml` | Setup, initialization and Compose definitions | Keep for ordinary image updates |
 | `postgres/pgdata/` | Live PostgreSQL 17 files | Keep private and in place |
 | `secrets/` | Database passwords and optional tunnel token | Keep private and back up securely |
 | `backups/` | Your database dumps | Keep a protected copy off the NAS |
@@ -38,7 +41,7 @@ The script creates a mode `0700` secrets directory. Docker mounts individual rea
 
 ## 2. Install the two services
 
-Choose **one** way to manage this installation. The first launch needs network access to pull the ASP.NET and PostgreSQL images. The server archive already contains the compiled app.
+Choose **one** way to manage this installation. The first launch needs network access to pull the Trailboard and PostgreSQL images. The small archive supplies the Compose and setup files. You do not need the source checkout, a Dockerfile, a GitHub account or a registry token.
 
 **TrueNAS Apps** — Run `cat server/compose.local.yaml` and copy the entire output. In [Apps → Discover Apps → ⋮ → Install via YAML](https://apps.truenas.com/managing-apps/installing-custom-apps/), name the app `trailboard`, paste the YAML and save. Wait for both containers to become healthy. The UI keeps its own copy. When changing the YAML later, edit this same app.
 
@@ -191,19 +194,50 @@ docker exec "$test_db" createdb -U postgres -O trailboard -T template0 restore_t
   docker exec "$test_db" psql -U postgres -d restore_test -c 'SELECT count(*) FROM "Users"'
 ```
 
+### Pull an API update
+
+Read the [release notes](https://github.com/webluke/trailboard-releases/releases) and take the backup above first. The supplied `ghcr.io/webluke/trailboard-api:preview` tag follows the preview channel. Docker can pull it anonymously. An update takes effect when the API container is recreated. Trailboard does not schedule unattended updates or change PostgreSQL versions. For a fixed build, use `ghcr.io/webluke/trailboard-api:0.1.0-preview.3` or the digest from that release.
+
+**TrueNAS Apps** — Under [Apps → Installed](https://apps.truenas.com/managing-apps/managing-installed-apps/), edit the **existing** Trailboard app. The most predictable way to update is to replace `services.api.image` with the exact version tag from the new release and save. For example, to select Preview 3, the API image line is `image: ghcr.io/webluke/trailboard-api:0.1.0-preview.3`. Keep the remaining YAML in place. Change that tag again at the next upgrade. When following `:preview`, pull the new image and redeploy the app using the TrueNAS controls for your version. Check the running image after deployment. Updating the YAML file on disk alone has no effect on a UI-managed app.
+
+**Docker Compose from the shell** — Run in the original dataset for a shell-managed install. Set `file=server/compose-tunnel.local.yaml` if using the bundled tunnel. If you pinned a version in your YAML, change the pin before pulling.
+
+```bash
+file=server/compose.local.yaml
+docker compose -p trailboard -f "$file" config --quiet &&
+  docker compose -p trailboard -f "$file" pull api &&
+  docker compose -p trailboard -f "$file" up -d --no-deps --wait api &&
+  curl -fsS http://127.0.0.1:5188/health
+```
+
+[Pull](https://docs.docker.com/reference/cli/docker/compose/pull/) downloads the image. [Up](https://docs.docker.com/reference/cli/docker/compose/up/) applies it to the API. The existing database and tunnel keep running. Adjust the port if you customized it. A failed pull leaves your running API alone. If the new API fails, inspect the logs and consult the release notes before reverting. A schema change can require restoring the matching database backup.
+
+For either method, get the current API container name as in [step 3](#3-find-the-first-admin-code). Check the image version, verify the local and public health endpoints, then sync a linked device.
+
+```bash
+docker inspect "$api" --format '{{index .Config.Labels "org.opencontainers.image.version"}}'
+docker inspect "$api" --format '{{.Image}}'
+```
+
+### Switch from Preview 1 or 2
+
+Both earlier archives loaded API files from `server/api/`. Make this one-time change so future pulls deliver the new code. **Preview 1 users must also complete the [account migration](#upgrade-from-preview-1)** below. Existing Preview 2 device links and accounts carry over.
+
+1. Have everyone sync and close the older clients. Back up the database using the commands above. Keep the original server archive, YAML and secrets. Stop the existing app with its original manager. For a shell installation, use `docker compose -p trailboard -f server/compose.local.yaml down`, substituting `server/compose-tunnel.local.yaml` for the bundled tunnel. Leave the PostgreSQL data directory in place.
+2. Move the existing `server/` folder to an unused name such as `server-preview-2/` and save the old checksums separately. Keep `postgres/`, `secrets/` and `backups/` at their existing paths. Copy the Preview 3 server archive and matching `SHA256SUMS` to the original dataset.
+3. Follow the verification and extraction block in [step 1](#1-choose-the-storage-location). Run `bash server/prepare.sh --tunnel` as well if using the bundled tunnel. The scripts reuse the existing secrets. Reapply any custom paths, port or network settings.
+4. Replace the YAML in the **same** TrueNAS app and start it, or use the shell commands in [step 2](#2-install-the-two-services) with your chosen file. The new API section uses the Trailboard image and its built-in startup command. Do not bring over the old `/app` bind mount or the old `command`. Either can prevent the new image from running correctly.
+5. Verify `/health` and the running image version. On Preview 2, open a linked client and sync a project. If you had not yet claimed your first administrator, use the newest code from [step 3](#3-find-the-first-admin-code). On Preview 1, finish the migration below before resuming sync.
+
 ### Upgrade from Preview 1
 
-**Back up before starting.** Preview 2 removes Trailboard password hashes and the password login endpoint. Update the server and apps together. A rollback requires the matching old app files and your pre-upgrade database backup. Keep the same server address to reopen existing cached projects.
+The first start with the new image removes old password hashes and password login. A rollback needs both your old app files and your pre-upgrade database. Use the same server address to reopen existing cached projects.
 
-1. Have everyone sync pending edits with Preview 1. Take the database backup above and keep copies of `secrets/` and your YAML edits. Stop the app using its original manager. For shell installs run `docker compose -p trailboard -f server/compose.local.yaml down`. Use `server/compose-tunnel.local.yaml` for the bundled tunnel.
-2. Save the previous download and checksum manifest separately. Put the new server archive and matching `SHA256SUMS` in the dataset. Move `server/` to an unused name such as `server-preview-1/`. Leave `postgres/`, `backups/` and `secrets/` in place.
-3. Run the verification and extraction block from [step 1](#1-choose-the-storage-location). If you used the bundled tunnel, rerun `bash server/prepare.sh --tunnel`. Reapply any custom YAML changes. Edit and redeploy the **same** TrueNAS app or run `docker compose -p trailboard -f server/compose.local.yaml up -d --force-recreate --wait` with the appropriate file. The API migrates the database automatically.
-4. With an existing user database the host operator chooses the first admin. In the API shell run `dotnet Trailboard.Api.dll user setup alex`, or in the NAS shell run `docker exec "$api" dotnet Trailboard.Api.dll user setup alex`. Replace `alex` with an **existing** username. This displays a one-use setup code for that same account. If the API restarts before use, get the replacement from the logs.
-5. Connect the designated admin using Preview 2. In **Server users**, select each existing person marked **Needs invite** and use **Create invite**. This reconnects them to their original accounts. Use personal link codes for additional devices. Verify projects and memberships before resuming work.
+1. [Switch to the new image](#switch-from-preview-1-or-2) and install matching clients. Keep your old database backup.
+2. With an existing user database, the host operator chooses the first administrator. In the API container shell run `dotnet Trailboard.Api.dll user setup alex`, or on the NAS run `docker exec "$api" dotnet Trailboard.Api.dll user setup alex`. Replace `alex` with an existing username. Connect that account using the displayed setup code. A restart replaces an unclaimed code in the API logs.
+3. In **Settings → Server users**, select each person marked **Needs invite** and choose **Create invite**. This reconnects them to their original account. Use personal link codes for additional devices. Verify projects and memberships before resuming work.
 
-When upgrading a server that already uses device codes, skip the first-admin migration steps. Check health and sync after upgrading. Plan PostgreSQL major-version changes separately.
-
-If you need to stop syncing, stop the app in TrueNAS or run `docker compose -p trailboard -f server/compose.local.yaml down` for the shell deployment. Substitute the tunnel YAML when applicable. Keep your data, secrets and backups in place.
+Plan PostgreSQL major version changes separately. If you need to stop syncing, stop the app in TrueNAS or run `docker compose -p trailboard -f server/compose.local.yaml down` for the shell deployment. Substitute the tunnel YAML when applicable. Keep your data, secrets and backups in place.
 
 ## Moving from a development installation
 
