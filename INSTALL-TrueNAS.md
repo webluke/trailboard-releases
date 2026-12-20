@@ -2,20 +2,22 @@
 
 This guide uses the **server release archive** on a Docker-based x86-64 TrueNAS system (24.10 or newer). The NAS runs the sync API and PostgreSQL 17. The optional Cloudflare connector is only needed if you want a new tunnel. The board itself runs in the desktop or mobile app. A browser opening the API root can show a normal 404.
 
+**Already running Trailboard?** [Upgrade from Preview 1](#upgrade-from-preview-1) before connecting the new clients. To invite someone on Preview 2, go to [Add a user and share a project](#add-a-user-and-share-a-project).
+
 ## 1. Choose the storage location
 
 1. In **Apps**, choose an Apps pool if prompted. Under **Datasets**, create a private dataset, for example `tank/apps/trailboard`. Use the **Generic** preset with POSIX permissions and restrict access to the installing administrator. Keep this dataset off SMB and NFS shares. Use [TrueNAS dataset permissions](https://www.truenas.com/docs/scale/25.10/scaletutorials/datasets/permissionsscale/) to check it.
 2. Open [Trailboard releases](https://github.com/webluke/trailboard-releases/releases) and download **the server archive and SHA256SUMS** from the same release. Copy only these two files into the dataset. The automatic source archives contain the public guides and screenshots. The example mount point is `/mnt/tank/apps/trailboard`. Replace it with your actual path. If you already use SSH on your private network, run this from the download folder on your computer, replacing the username, NAS hostname and path.
 
    ```sh
-   scp Trailboard-0.1.0-preview.1-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
+   scp Trailboard-0.1.0-preview.2-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
    ```
 
 3. Open a Bash shell on the NAS with permission to manage Docker and this dataset. Use the same administrator throughout. Verify the archive before extraction. Stop on any error. These commands are for a fresh install.
 
 ```bash
 cd /mnt/tank/apps/trailboard
-archive=Trailboard-0.1.0-preview.1-server-linux-x64.tar.gz
+archive=Trailboard-0.1.0-preview.2-server-linux-x64.tar.gz
 awk -v f="$archive" '$2 == f {print}' SHA256SUMS | sha256sum --check - &&
   test ! -e server &&
   (umask 022 && tar --no-same-owner -xzf "$archive") &&
@@ -50,7 +52,7 @@ docker compose -p trailboard -f server/compose.local.yaml ps
 
 Do not start a second stack on the same PostgreSQL directory. If port 5188 is occupied, change only the host port in `127.0.0.1:5188:8080` and adjust the loopback checks below. Keep the loopback binding. PostgreSQL has no published port.
 
-## 3. Check locally and create an account
+## 3. Find the first admin code
 
 Run these checks **on the NAS** before configuring public access. Expect 200 and 401 respectively. A 503 indicates that the API cannot query PostgreSQL.
 
@@ -65,10 +67,53 @@ From that list, identify this installation's API and database container names. T
 ```bash
 api=ix-trailboard-api-1
 db=ix-trailboard-db-1
-docker exec -it "$api" dotnet Trailboard.Api.dll user add owner "Project Owner"
 ```
 
-Enter a new password of 12–512 characters at the hidden prompt. This is the **Trailboard sign-in**, separate from the database and Cloudflare credentials. Repeat with another username for each person. There is no default login or public sign-up. The person creating a project owns it.
+**Keep the API logs private.** Anyone who can read the unused first admin code and reach this server can claim it. Avoid forwarding the logs to a shared console or attaching them to support requests.
+
+A fresh server prints a line beginning with `Trailboard first admin code` when the API starts. Get the **latest 12-character code** using one of these methods.
+
+- In **TrueNAS Apps → Installed**, select **trailboard**. In [Workloads](https://apps.truenas.com/managing-apps/managing-installed-apps/#viewing-workloads), choose **Logs** on the **api** container and then **Connect**. Look for the most recent first admin line.
+- In a NAS shell with the `api` variable from above, run the following command.
+
+```bash
+docker logs "$api" 2>&1 | grep 'Trailboard first admin code' | tail -n 1
+```
+
+The first admin code has **no time limit**. Restarting or recreating an unclaimed API replaces it. Once someone connects, that code is spent. The API stops issuing setup codes, though old lines can remain in log history. An existing Preview 1 database needs [the upgrade procedure](#upgrade-from-preview-1).
+
+On the Docker host you can connect to `http://127.0.0.1:5188`. For a phone or another computer, finish [the tunnel](#4-connect-a-tunnel) first. Check the logs again if adding the connector restarted the API. Then open Trailboard on the device.
+
+1. Open the sidebar and choose **Settings → Workspace account**. Selecting the workspace name also opens it.
+2. Enter the API address, such as `https://boards.example.com`, and the 12-character code. Dashes and capitalization are optional. Choose **Connect**. Leave off `/api`.
+3. Choose your display name and username, then **Save profile**. To change them later, use **Workspace account → Edit profile**.
+
+### Add a user and share a project
+
+Invites, resets and personal links use eight characters. For example, `K7RM-9WDX` can be typed as `k7rm9wdx`. This example is fictional. The **Paste** button accepts either the code or both lines from **Copy address and code**. Check the server address before connecting.
+
+1. An admin opens **Settings → Server users → Invite user**. Enter a name, username or both. Choose **Create invite** when the person is ready. Share the server’s HTTPS address and the **8-character code** privately. If you used `127.0.0.1` on the host, give them the public HTTPS address instead.
+2. The recipient has **30 minutes** to open **Settings → Workspace account**, enter the address and code and choose **Connect**. This is the approval step. There is no public registration, password or invitation email. Anyone who joins can create their own projects and boards.
+3. A project owner opens a board, selects **Members**, searches by name or username, chooses **Find → Select → Add member**, or enters the exact username and chooses **Add member**. Owners can add a person while their invitation is pending. Members can edit all boards in the project. For a local project, confirm the copy to the server first. The original stays on the device. Finding or adding people syncs any pending changes.
+4. The recipient chooses **Sync now** to see shared projects. Sync is manual. Removing someone stops future access to that project. It cannot wipe an offline copy.
+
+**Another admin** can help with accounts. Select someone else in **Settings → Server users → Make admin** and confirm. Ask them to sync once to refresh the menu. Use **Remove admin** to undo it. Admins can change other admins and reset their access, so choose people you trust. Direct project access still comes from ownership or membership.
+
+### Link devices and recover access
+
+| Situation | Action | Validity |
+| --- | --- | --- |
+| Adding a device | On an existing device choose **Settings → Workspace account → Link another device**. Enter the server address and the new code on the new one. | 10 minutes |
+| An unused invitation was lost or expired | An admin selects the person under **Server users → Replace invite** and shares the replacement privately. | 30 minutes |
+| All devices are lost or one is compromised | Another admin selects **Server users → Reset access** and confirms. All the person’s devices disconnect and outstanding codes stop working. Their projects, admin status and memberships stay in place. | 30 minutes |
+| The only admin is locked out | Use console recovery below and enter the resulting recovery code on a trusted device. | 30 minutes |
+
+All codes are single-use. Only the first admin code is automatic. Requesting a new personal link cancels the previous personal link. Ordinary invites, device codes and connected devices survive API restarts. If you rotate the database application password, request fresh codes for pending invites and links. Already linked devices stay connected. **Return to local workspace** keeps the device linked. **Sign out this device** removes just that device’s access. Both leave cached data on disk.
+
+If no other admin can help, use the API container shell from **Workloads → api → Shell**, or the NAS shell. Replace `taylor` with the administrator’s current username. This resets that admin’s access on every device. Use **one** of the following.
+
+- In the API container, run `cd /app` and then `dotnet Trailboard.Api.dll user recover taylor --reset-access`.
+- On the NAS, run `docker exec "$api" dotnet Trailboard.Api.dll user recover taylor --reset-access`.
 
 ## 4. Connect a tunnel
 
@@ -116,18 +161,19 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://boards.example.com/health
 curl -sS -o /dev/null -w '%{http_code}\n' https://boards.example.com/api/sync
 ```
 
-On your phone, switch off Wi-Fi for this check. Open **Local workspace**, enter **`https://boards.example.com`** without `/api`, and sign in with the account from step 3. Create a test project and choose **Sync now**. Sign in on another client and pull the project. Existing device-only boards stay local until you choose **Copy a local project** and sync it.
+On your phone, switch off Wi-Fi for this check. Open **Settings → Workspace account**, enter `https://boards.example.com` without `/api`, and use the latest setup code if this is the first device. Otherwise request a personal link code from an existing device. Create a test project, select **Sync now**, link a second device and verify the project appears. Device-only projects stay local until you copy and sync them.
 
 | Symptom | First check |
 | --- | --- |
 | Local 503 or unhealthy service | Inspect `docker logs --tail 80 "$db"` and `docker logs --tail 80 "$api"`. Check POSIX permissions and the original database secrets. |
 | Public 502 with local 200 | Check the connector's network, HTTP scheme and port. A container on the edge network needs `trailboard-api:8080`. |
 | 302 redirect, HTML sign-in or interactive challenge | Trailboard does not follow browser login flows. Use a compatible tunnel policy or private network. Do not embed Cloudflare Access secrets in mobile clients. |
-| 401 on an authenticated sync | Sign in again after an API restart. Check that the proxy forwards Authorization. |
+| Too many code attempts (429) | Wait a minute before trying again. All devices on this server share a limit for new sign-ins. Existing sessions can still sync. |
+| 401 on an authenticated sync | Check that the proxy forwards Authorization. A reset device needs a new code. |
 
 ## 6. Back up, verify and upgrade
 
-From the dataset, with `db` set to the correct database container, run a logical backup. Protect dumps as carefully as credentials. They contain board contents and account password hashes.
+From the dataset, with `db` set to the correct database container, run a logical backup. Protect dumps as carefully as credentials. They contain board contents and the records that authorize linked devices. A restored backup can restore a previously revoked login.
 
 ```bash
 umask 077
@@ -145,7 +191,17 @@ docker exec "$test_db" createdb -U postgres -O trailboard -T template0 restore_t
   docker exec "$test_db" psql -U postgres -d restore_test -c 'SELECT count(*) FROM "Users"'
 ```
 
-For upgrades, back up first, then stop the app in its original manager. Keep the old `server/` folder under a different name. Verify and extract the new archive alongside the existing `postgres/`, `secrets/` and `backups/`. Run the same preparation command, reapply any local YAML edits and update the same app. For shell deployments use `up -d --force-recreate --wait` so the new bind mounts take effect. The API migrates the database on startup and restarts invalidate sessions. Check health and sync again. A schema rollback can require the pre-upgrade backup. Plan PostgreSQL major-version changes separately.
+### Upgrade from Preview 1
+
+**Back up before starting.** Preview 2 removes Trailboard password hashes and the password login endpoint. Update the server and apps together. A rollback requires the matching old app files and your pre-upgrade database backup. Keep the same server address to reopen existing cached projects.
+
+1. Have everyone sync pending edits with Preview 1. Take the database backup above and keep copies of `secrets/` and your YAML edits. Stop the app using its original manager. For shell installs run `docker compose -p trailboard -f server/compose.local.yaml down`. Use `server/compose-tunnel.local.yaml` for the bundled tunnel.
+2. Save the previous download and checksum manifest separately. Put the new server archive and matching `SHA256SUMS` in the dataset. Move `server/` to an unused name such as `server-preview-1/`. Leave `postgres/`, `backups/` and `secrets/` in place.
+3. Run the verification and extraction block from [step 1](#1-choose-the-storage-location). If you used the bundled tunnel, rerun `bash server/prepare.sh --tunnel`. Reapply any custom YAML changes. Edit and redeploy the **same** TrueNAS app or run `docker compose -p trailboard -f server/compose.local.yaml up -d --force-recreate --wait` with the appropriate file. The API migrates the database automatically.
+4. With an existing user database the host operator chooses the first admin. In the API shell run `dotnet Trailboard.Api.dll user setup alex`, or in the NAS shell run `docker exec "$api" dotnet Trailboard.Api.dll user setup alex`. Replace `alex` with an **existing** username. This displays a one-use setup code for that same account. If the API restarts before use, get the replacement from the logs.
+5. Connect the designated admin using Preview 2. In **Server users**, select each existing person marked **Needs invite** and use **Create invite**. This reconnects them to their original accounts. Use personal link codes for additional devices. Verify projects and memberships before resuming work.
+
+When upgrading a server that already uses device codes, skip the first-admin migration steps. Check health and sync after upgrading. Plan PostgreSQL major-version changes separately.
 
 If you need to stop syncing, stop the app in TrueNAS or run `docker compose -p trailboard -f server/compose.local.yaml down` for the shell deployment. Substitute the tunnel YAML when applicable. Keep your data, secrets and backups in place.
 
