@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#183c32">
+  <title>Download Trailboard</title>
+  <meta name="description" content="Install Trailboard on Windows, Linux, Apple silicon Mac or Android. Download the Docker setup files and verify your installer.">
+  <link rel="canonical" href="https://trailboard.webluke.net/downloads.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trailboard">
+  <meta property="og:title" content="Download Trailboard">
+  <meta property="og:description" content="Install Trailboard on Windows, Linux, Apple silicon Mac or Android. Download the Docker setup files and verify your installer.">
+  <meta property="og:url" content="https://trailboard.webluke.net/downloads.html">
+  <meta property="og:image" content="https://trailboard.webluke.net/images/columns.png">
+  <meta property="og:image:alt" content="Alpine weekend board in Trailboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/app-icon.png">
+  <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const saved = localStorage.getItem("trailboard-color");
+      document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="downloads">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wrap topbar">
+    <a class="brand" href="./" aria-label="Trailboard home"><svg viewBox="0 0 24 24" width="39" height="39" aria-hidden="true"><path fill="currentColor" d="M0 20 8.7 3.1 14.6 14.1 17.5 9 24 20H19.6L17.4 16.2 14.5 21 8.7 10.2 4 20Z"/><circle fill="#f89e54" cx="17" cy="5.5" r="2.9"/></svg>Trailboard</a>
+    <nav aria-label="Main">
+      <a href="./">Overview</a>
+      <a href="downloads.html" aria-current="page">Downloads</a>
+      <a href="guides.html">Guides</a>
+    </nav>
+    <div class="extras">
+      <a class="support" href="https://ko-fi.com/webluke" aria-label="Support on Ko-fi"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21C8 17.4 2 13.5 2 8.3 2 2.2 9 1.6 12 6c3-4.4 10-3.8 10 2.3 0 5.2-6 9.1-10 12.7Z"/></svg><span>Support on Ko-fi</span></a>
+      <a href="https://github.com/webluke/trailboard-releases" aria-label="Trailboard releases on GitHub" title="Releases on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.2.8-.6v-2.1c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
+</svg></a>
+      <button type="button" id="theme" hidden aria-label="Switch to dark theme"><span class="light-only"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 14a9.25 9.25 0 1 1-11-11 7.8 7.8 0 0 0 11 11Z"/></svg></span><span class="dark-only"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="subhero">
+<div class="landscape" aria-hidden="true">
+<div class="wild">
+<svg viewBox="0 0 1600 760" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="water" x2=".05" y2="1">
+      <stop stop-color="var(--lake-top)"/><stop offset="1" stop-color="var(--lake-base)"/>
+    </linearGradient>
+    <path id="fir" d="M-1 2V-9l-14 3 3-5-6 1 5-7-7 1 8-11-6 2 9-15-6 3 8-13-7 2 8-15-4 1 6-14-3 1 5-14 2-11 3 14 4 12-3-2 6 16-4-2 8 16-6-3 8 16-5-3 8 15-7-3 8 12-7-2 5 9-9-3 2 3-10-3V2Z"/>
+    <path id="pine" d="m-1 2-.5-13-8 2 2-4-9 3 7-10-5 1 7-15-5 3 6-12-5 3 6-13-4 1 6-15-4 1 5-12-2 1L0-100l5 23-2-2 5 16-3-2 6 16-5-4 6 15-5-2 7 15-6-2 9 16-7-2 4 7-12-4L1 2Z"/>
+    <g id="copse">
+      <use href="#fir" transform="translate(0 0) scale(0.37)"/>
+      <use href="#pine" transform="translate(7 0) scale(0.29)"/>
+      <use href="#pine" transform="translate(12 0) scale(0.41)"/>
+      <use href="#fir" transform="translate(20 0) scale(0.27)"/>
+      <use href="#pine" transform="translate(25 0) scale(0.5)"/>
+      <use href="#pine" transform="translate(35 0) scale(0.46)"/>
+      <use href="#fir" transform="translate(39 0) scale(0.29)"/>
+      <use href="#pine" transform="translate(46 0) scale(0.37)"/>
+      <use href="#pine" transform="translate(52 0) scale(0.33)"/>
+      <use href="#fir" transform="translate(57 0) scale(0.51)"/>
+      <use href="#pine" transform="translate(65 0) scale(0.42)"/>
+      <use href="#pine" transform="translate(70 0) scale(0.39)"/>
+      <use href="#fir" transform="translate(76 0) scale(0.51)"/>
+      <use href="#pine" transform="translate(81 0) scale(0.42)"/>
+      <use href="#pine" transform="translate(89 0) scale(0.55)"/>
+      <use href="#fir" transform="translate(99 0) scale(0.39)"/>
+      <use href="#pine" transform="translate(102 0) scale(0.46)"/>
+      <use href="#pine" transform="translate(110 0) scale(0.34)"/>
+      <use href="#fir" transform="translate(115 0) scale(0.26)"/>
+      <use href="#pine" transform="translate(119 0) scale(0.42)"/>
+    </g>
+    <path id="cloud" d="M0 0 Q20-4 55-6Q72-19 89-14Q115-36 139-12Q160-16 172-8L232 0Z"/>
+    <path id="bird" d="M-17-5Q-6-6 0 0Q7-8 17-7Q6-4 0 5Q-4-1-17-5"/>
+  </defs>
+  <g class="night-sky" fill="var(--star)">
+    <circle cx="67" cy="41" r="1.2"/>
+    <circle cx="111" cy="160" r="2"/>
+    <circle cx="312" cy="146" r="1.5"/>
+    <circle cx="219" cy="71" r="1.2"/>
+    <circle cx="366" cy="32" r="2"/>
+    <circle cx="457" cy="117" r="1.5"/>
+    <circle cx="570" cy="67" r="1.2"/>
+    <circle cx="911" cy="42" r="2"/>
+    <circle cx="1031" cy="86" r="1.5"/>
+    <circle cx="1278" cy="45" r="1.2"/>
+    <circle cx="1328" cy="103" r="2"/>
+    <circle cx="1365" cy="35" r="1.5"/>
+    <circle cx="1446" cy="68" r="1.2"/>
+    <circle cx="1492" cy="117" r="2"/>
+    <circle cx="1545" cy="103" r="1.5"/>
+    <circle cx="1426" cy="137" r="1.2"/>
+    <circle cx="1586" cy="18" r="2"/>
+  </g>
+  <g fill="var(--cloud)">
+    <use href="#cloud" transform="translate(186 152) scale(.73 .76)"/><use href="#cloud" transform="translate(-42 90) scale(.76 .65)"/>
+    <use href="#cloud" transform="translate(1176 218) scale(.88 .84)"/><use href="#cloud" transform="translate(1444 98) scale(.69 .55)"/>
+    <path d="m65 158 122-2 67 3ZM1130 226l116-3 50 3ZM1395 105l57-2 38 3Z"/>
+  </g>
+  <g fill="var(--bird)">
+    <use href="#bird" transform="translate(301 196) rotate(-11) scale(.86)"/>
+    <use href="#bird" transform="translate(332 182) rotate(5) scale(.58)"/>
+    <use href="#bird" transform="translate(282 172) rotate(-4) scale(.48)"/>
+    <use href="#bird" transform="translate(1468 155) rotate(7) scale(.64)"/>
+    <use href="#bird" transform="translate(1446 165) rotate(-8) scale(.45)"/>
+  </g>
+  <path fill="var(--haze)" d="M0 250 94 208 151 237 222 190 333 289 398 271 532 355 677 370 766 352 847 373 926 347 976 363 1138 283 1179 297 1277 248 1325 278 1479 204 1600 280V522H0Z"/>
+  <path fill="var(--far)" d="m0 198 79 4 64 45 50-10 81 46 31-5 65 42 88-6 82 51 173 32 149 13 190-56 84-44 60 3 123-60 91 22 136-73 54 42v274H0Z"/>
+  <path fill="var(--rock)" d="M0 221 43 197 68 202 139 126 156 153 173 160 205 204 225 210 277 278 323 293 353 337 443 391 0 443ZM1600 194 1565 162 1517 216 1489 184 1431 248 1412 254 1378 293 1322 318 1283 299 1184 361 1115 403 1600 437Z"/>
+  <path fill="var(--shade)" d="m0 234 69-32 70-76-22 79 22-16-8 32 19-7 43 99 139 51L0 394Zm1600-38-35-34 14 65-19-12 26 62-97-93 22 92-18-13 10 56 32 48 65-18Z"/>
+  <path fill="var(--snow)" d="M75 194 139 126 156 153 173 160 205 204 179 185 172 187 149 164 151 183 133 157 109 201 109 183ZM1431 248 1489 184 1517 216 1503 211 1497 219 1487 203 1479 229 1472 220ZM1517 216 1565 162 1600 194V213L1582 193 1583 207 1564 184 1556 208 1553 196Z"/>
+  <path fill="var(--shade)" opacity=".53" d="M244 251 277 278 324 294 385 347 412 354 534 430 234 404ZM1002 421 1157 365 1222 308 1283 299 1236 347 1293 338 1368 397Z"/>
+  <g fill="var(--ridge)">
+    <path d="M0 261 62 272 122 282 180 298 331 360 560 424 782 477H0ZM1600 256 1523 281 1464 306 1379 338 1313 351 1173 376 971 465H1600Z"/>
+    <use href="#copse" transform="translate(0 268) skewY(9) scale(1 .92)"/>
+    <use href="#copse" transform="translate(119 287) skewY(19) scale(1 .69)"/>
+    <use href="#copse" transform="translate(238 328) skewY(22) scale(1 .56)"/>
+    <use href="#copse" transform="translate(353 373) skewY(14) scale(1 .45)"/>
+    <use href="#copse" transform="translate(1600 267) skewY(-19) scale(-1 .94)"/>
+    <use href="#copse" transform="translate(1482 306) skewY(-21) scale(-1 .82)"/>
+    <use href="#copse" transform="translate(1366 351) skewY(-11) scale(-1 .57)"/>
+    <use href="#copse" transform="translate(1248 375) skewY(-12) scale(-1 .43)"/>
+  </g>
+  <path fill="url(#water)" d="M0 459H1600V760H0Z"/>
+  <g fill="var(--light-ripple)">
+    <path d="M0 478 490 467 201 480 369 486 0 490ZM1254 473l346-9v15L1394 484l117-9ZM1138 502l194-5 180 4-239 5ZM37 532l237-6 100 6-186 4ZM46 554l185-3-47 6ZM1344 545l231 3-126 4ZM1302 573l223-7-59 8Z"/>
+  </g>
+  <g fill="var(--hill)">
+    <path d="M0 308 71 332 185 379 257 406 321 422 434 456 341 464 0 470ZM1600 310 1535 339 1431 373 1355 397 1266 422 1169 461 1600 467Z"/>
+    <use href="#copse" transform="translate(0 317) skewY(21) scale(1.35 1.73)"/>
+    <use href="#copse" transform="translate(157 378) skewY(21) scale(1 .97)"/>
+    <use href="#copse" transform="translate(267 420) skewY(12) scale(1.15 .72)"/>
+    <use href="#copse" transform="translate(1600 325) skewY(-20) scale(-1.47 1.52)"/>
+    <use href="#copse" transform="translate(1433 381) skewY(-18) scale(-1.1 1.05)"/>
+    <use href="#copse" transform="translate(1302 419) skewY(-19) scale(-1 .74)"/>
+  </g>
+  <path fill="var(--hill)" opacity=".28" d="m0 460 354 2-202 8 16 5-168 17Zm1600 0-346 4 321 9-69 7 94 10Z"/>
+  <g fill="var(--pine)">
+    <path d="M0 411 59 410 152 454 199 468 314 505 189 510 0 498ZM1260 508 1416 457 1494 445 1554 411 1600 400V521L1499 501 1365 515Z"/>
+    <use href="#fir" transform="translate(9 424) scale(1.82)"/>
+    <use href="#pine" transform="translate(37 426) scale(1.4)"/>
+    <use href="#fir" transform="translate(71 442) scale(1.18)"/>
+    <use href="#pine" transform="translate(85 446) scale(1.49)"/>
+    <use href="#fir" transform="translate(119 461) scale(0.84)"/>
+    <use href="#pine" transform="translate(145 466) scale(1.07)"/>
+    <use href="#fir" transform="translate(169 474) scale(0.63)"/>
+    <use href="#pine" transform="translate(199 480) scale(0.94)"/>
+    <use href="#fir" transform="translate(225 491) scale(0.78)"/>
+    <use href="#pine" transform="translate(251 493) scale(0.64)"/>
+    <use href="#fir" transform="translate(273 500) scale(0.36)"/>
+    <use href="#pine" transform="translate(1322 497) scale(0.57)"/>
+    <use href="#fir" transform="translate(1343 488) scale(0.82)"/>
+    <use href="#pine" transform="translate(1371 483) scale(0.87)"/>
+    <use href="#fir" transform="translate(1394 478) scale(1.22)"/>
+    <use href="#pine" transform="translate(1429 473) scale(1.48)"/>
+    <use href="#fir" transform="translate(1458 471) scale(1.08)"/>
+    <use href="#pine" transform="translate(1476 464) scale(1.52)"/>
+    <use href="#fir" transform="translate(1502 457) scale(1.2)"/>
+    <use href="#pine" transform="translate(1543 440) scale(1.83)"/>
+    <use href="#fir" transform="translate(1586 430) scale(2.16)"/>
+  </g>
+  <g fill="var(--deep)">
+    <path d="M0 505 78 561 179 587 252 621 305 675 390 760H0ZM1600 478 1561 496 1527 544 1443 572 1398 605 1314 622 1228 760H1600Z"/>
+    <use href="#pine" transform="translate(0 592) scale(3.33)"/>
+    <use href="#fir" transform="translate(30 572) scale(2.46)"/>
+    <use href="#pine" transform="translate(81 593) scale(2.01)"/>
+    <use href="#fir" transform="translate(96 612) scale(3.25)"/>
+    <use href="#pine" transform="translate(146 615) scale(1.67)"/>
+    <use href="#fir" transform="translate(178 635) scale(1.32)"/>
+    <use href="#pine" transform="translate(218 662) scale(2.09)"/>
+    <use href="#fir" transform="translate(267 706) scale(1.48)"/>
+    <use href="#pine" transform="translate(1350 661) scale(1.57)"/>
+    <use href="#fir" transform="translate(1400 629) scale(1.48)"/>
+    <use href="#pine" transform="translate(1431 616) scale(2.06)"/>
+    <use href="#fir" transform="translate(1472 597) scale(1.68)"/>
+    <use href="#pine" transform="translate(1521 583) scale(2.82)"/>
+    <use href="#fir" transform="translate(1554 566) scale(1.89)"/>
+    <use href="#pine" transform="translate(1597 548) scale(3.44)"/>
+  </g>
+</svg>
+</div>
+</div>  <div class="wrap intro">
+    <a href="https://github.com/webluke/trailboard-releases/releases/tag/v1.0.0" class="release-link"><span class="release-dot"></span>Version 1.0.0 <span aria-hidden="true">·</span> Release notes <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a>
+
+    <h1>Get <em>Trailboard.</em></h1>
+    <p>Choose your device and open the sample board. The server is optional.</p>
+  </div>
+</section>
+<div class="wrap download-page">
+  <section aria-labelledby="app-heading">
+    <div class="section-title">
+      <h2 id="app-heading">Get the app</h2>
+      <a href="updates.html">How updates work <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="packages">
+      <div id="windows" class="package">
+        <div class="platform">
+          <span class="glyph"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="currentColor">
+  <path d="M2 5l12-1.7V15H2zm14-2L30 1v14H16zM2 17h12v11.7L2 27zm14 0h14v14l-14-2z"/>
+</svg></span>
+          <div><h3>Windows</h3><p>64-bit · x64</p></div>
+        </div>
+        <div class="actions">
+<a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-win-x64.msi" class="button primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>MSI installer <span>44.4 MB</span></a>
+<a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-win-x64.zip" class="button secondary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Portable ZIP <span>56.4 MB</span></a>
+        </div>
+        <div class="install">
+          <p>Run the MSI and open Trailboard from Start. Windows may warn about the unsigned publisher.</p>
+          <details><summary>Using the portable ZIP</summary><p>Extract the complete archive into a new folder and run <code>Trailboard.App.Desktop.exe</code>. The desktop apps include .NET.</p></details>
+        </div>
+      </div>
+      <div id="mac" class="package">
+        <div class="platform">
+          <span class="glyph"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="currentColor">
+  <path d="M22.7 1c.2 3.8-2.3 7.3-6.5 7.4-.4-3.6 2.9-7.1 6.5-7.4Zm4.7 10.5c-3.9 2.6-4.9 8.8.9 11.3-1.4 3.7-4.3 8.4-7.2 8.1-1.8-.1-2.9-1.3-5.1-1.3-2.4 0-3.3 1.4-5.2 1.4C6 31 1.5 20.8 3.6 14.4c1.3-4 5-6.4 8.7-5.7 1.6.4 3 1.2 4.2 1.2 1.4 0 3.9-1.6 6-1.4 2.2.2 3.9 1.2 4.9 3Z"/>
+</svg></span>
+          <div><h3>Mac</h3><p>Apple silicon · arm64</p></div>
+        </div>
+        <div class="actions">
+<a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-osx-arm64.dmg" class="button primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Disk image <span>53.8 MB</span></a>
+        </div>
+        <div class="install">
+          <p>Drag Trailboard to Applications. This build lacks Developer ID signing and notarization. Gatekeeper blocked it in testing. <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a></p>
+        </div>
+      </div>
+      <div id="linux" class="package">
+        <div class="platform">
+          <span class="glyph"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="currentColor">
+  <path d="M16 1c5 0 6.5 3.4 6.5 8.8 0 4.7 6.5 7 6.5 14.8l-4-2.4-2 5.6c-3.6 1.5-10.8 1.5-14 0l-2-5.6-4 2.4C3 17 9.6 14.8 9.6 9.8 9.6 4 11 1 16 1Z"/>
+  <ellipse cx="16" cy="20" rx="6" ry="8" fill="var(--wash)"/><ellipse cx="13.7" cy="8" rx="1.5" ry="2.5" fill="white"/><ellipse cx="18.3" cy="8" rx="1.5" ry="2.5" fill="white"/>
+  <path fill="#db903a" d="M11 11 16 8l5 3-5 3zM2 27l6-3 5 6-10-1Zm28 0-6-3-5 6 10-1Z"/>
+</svg></span>
+          <div><h3>Linux</h3><p>64-bit · x64</p></div>
+        </div>
+        <div class="actions">
+<a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-linux-amd64.deb" class="button primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Debian / Ubuntu <span>37.2 MB</span></a>
+<a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-linux-x64.tar.gz" class="button secondary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Portable tar.gz <span>51.8 MB</span></a>
+        </div>
+        <div class="install">
+          <p>Uses X11 or XWayland. Install the .deb on Debian or Ubuntu, or extract the portable archive.</p>
+          <details><summary>Linux install commands and keyring</summary>
+            <p>From your download directory on Debian or Ubuntu, run</p>
+            <pre tabindex="0"><code>sudo apt install ./Trailboard-1.0.0-linux-amd64.deb</code></pre>
+            <p>Open Trailboard in Applications or run <code>trailboard</code>. For the portable archive, extract the files and run <code>./Trailboard/Trailboard.App.Desktop</code>.</p>
+            <p>For a remembered server login, install <code>secret-tool</code> (the <code>libsecret-tools</code> package on Debian or Ubuntu) and unlock your desktop keyring.</p>
+          </details>
+        </div>
+      </div>
+      <div id="android" class="package">
+        <div class="platform">
+          <span class="glyph"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="currentColor">
+  <path fill-rule="evenodd" d="M1 24a15 15 0 0 1 30 0H1Zm9-6a1.55 1.55 0 1 0 0 .1Zm15 0a1.55 1.55 0 1 0 0 .1Z"/>
+  <path stroke="currentColor" stroke-linecap="round" stroke-width="1.8" d="m5 5 4 7m18-7-4 7"/>
+</svg></span>
+          <div><h3>Android</h3><p>7 or newer · arm64 and x86-64</p></div>
+        </div>
+        <div class="actions">
+<a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-android.apk" class="button primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Signed APK <span>71.5 MB</span></a>
+        </div>
+        <div class="install">
+          <p>Open the APK on your Android device. To update, install it over the previous signed release. Uninstalling can erase local projects.</p>
+        </div>
+      </div>
+      <div id="ios" class="package">
+        <div class="platform">
+          <span class="glyph"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 16h2"/></svg>
+</span>
+          <div><h3>iPhone &amp; iPad</h3><p>Development builds only</p></div>
+        </div>
+        <div class="actions">
+<span class="unavailable">In private testing</span>        </div>
+        <div class="install">
+          <p>There’s no public App Store download yet. Test devices need a signed development build.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="server" class="server-download">
+    <span class="glyph"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 3h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 11h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2ZM7 6.5h.1m0 11h.1"/></svg>
+</span>
+    <div>
+      <p class="eyebrow">Optional · Linux x64</p>
+      <h2>Host your own server</h2>
+      <p>Download both files into a private directory. The archive contains the Docker Compose and setup files. Docker pulls the API and PostgreSQL images when you start the server.</p>
+      <div class="actions"><a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-server-linux-x64.tar.gz" class="button primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Server files <span>10 KB</span></a>
+<a class="button secondary" href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>SHA256SUMS</a></div>
+      <div class="link-row">
+        <a href="server.html">Docker &amp; TrueNAS guide <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        <a href="updates.html#pull-an-api-update">Update the server <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <details><summary>API container image</summary>
+        <p>New installations pull the public <a href="https://github.com/users/webluke/packages/container/package/trailboard-api">Trailboard API</a> without a login. Use <code>ghcr.io/webluke/trailboard-api:1.0.0</code> to pin this build. To follow stable releases, use</p>
+        <pre tabindex="0"><code>ghcr.io/webluke/trailboard-api:latest</code></pre>
+        <p>For future updates, <a href="updates.html#pull-an-api-update">pull and recreate the API</a> with your existing Compose file.</p>
+      </details>
+    </div>
+  </section>
+  <section class="prose verify" id="verify">
+    <h2>Verify your download</h2>
+    <p>Compare your file’s SHA-256 hash with its entry in <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS">SHA256SUMS</a> for version <strong>1.0.0</strong>. Stop if they differ.</p>
+    <details><summary>Check an installer on your device</summary>
+      <p>In your downloads folder, run the matching command. Substitute your filename if you chose a portable build.</p>
+      <h3>Windows PowerShell</h3><pre tabindex="0"><code>Get-FileHash .\Trailboard-1.0.0-win-x64.msi -Algorithm SHA256</code></pre>
+      <h3>Linux</h3><pre tabindex="0"><code>sha256sum Trailboard-1.0.0-linux-amd64.deb</code></pre>
+      <h3>Mac</h3><pre tabindex="0"><code>shasum -a 256 Trailboard-1.0.0-osx-arm64.dmg</code></pre>
+      <h3>Android</h3>
+      <p>The APK’s package name is <code>app.trailboard.client</code>. Its signing certificate SHA-256 fingerprint is <code>95C13216A8E65D46EA8838E647DB694C5090C384F14BEFFB353D0F1C2705E28D</code>. Android requires a matching signer for updates.</p>
+    </details>
+    <details><summary>Verify the signed checksums</summary>
+      <p>Save <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS.sig">SHA256SUMS.sig</a> and the <a href="https://raw.githubusercontent.com/webluke/trailboard-releases/v1.0.0/trailboard-updates.pub">signing public key</a> beside SHA256SUMS. The SHA-256 hash of the key file with LF line endings is <code>6768b5de2f9809c06ed68ec7d1881b1466f2d70e71ad040685f84a7202c6137e</code>. Compare the key with a trusted copy.</p>
+      <pre tabindex="0"><code>openssl dgst -sha256 -verify trailboard-updates.pub -signature SHA256SUMS.sig SHA256SUMS</code></pre>
+      <p>Expect <code>Verified OK</code>. The built-in desktop updater verifies the signature and file for you.</p>
+    </details>
+    <p><a href="https://github.com/webluke/trailboard-releases/releases/tag/v1.0.0">View Version 1.0.0 on GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a></p>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="wrap footer-main">
+    <div><a class="brand" href="./" aria-label="Trailboard home"><svg viewBox="0 0 24 24" width="39" height="39" aria-hidden="true"><path fill="currentColor" d="M0 20 8.7 3.1 14.6 14.1 17.5 9 24 20H19.6L17.4 16.2 14.5 21 8.7 10.2 4 20Z"/><circle fill="#f89e54" cx="17" cy="5.5" r="2.9"/></svg>Trailboard</a><p>Project boards that work offline.</p></div>
+    <nav aria-label="Footer">
+      <a href="downloads.html">Downloads</a>
+      <a href="guides.html">Setup guides</a>
+      <a href="https://github.com/webluke/trailboard-releases/releases">All releases <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a href="https://github.com/webluke/trailboard-releases/issues">Report an issue <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+    <a class="support" href="https://ko-fi.com/webluke"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21C8 17.4 2 13.5 2 8.3 2 2.2 9 1.6 12 6c3-4.4 10-3.8 10 2.3 0 5.2-6 9.1-10 12.7Z"/></svg>Support on Ko-fi</a>
+  </div>
+</footer>
+</body>
+</html>

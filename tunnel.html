@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#183c32">
+  <title>HTTPS tunnel · Trailboard guides</title>
+  <meta name="description" content="Connect a phone or a remote computer through a new or existing Cloudflare Tunnel.">
+  <link rel="canonical" href="https://trailboard.webluke.net/tunnel.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trailboard">
+  <meta property="og:title" content="HTTPS tunnel · Trailboard guides">
+  <meta property="og:description" content="Connect a phone or a remote computer through a new or existing Cloudflare Tunnel.">
+  <meta property="og:url" content="https://trailboard.webluke.net/tunnel.html">
+  <meta property="og:image" content="https://trailboard.webluke.net/images/columns.png">
+  <meta property="og:image:alt" content="Alpine weekend board in Trailboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/app-icon.png">
+  <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const saved = localStorage.getItem("trailboard-color");
+      document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="tunnel">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wrap topbar">
+    <a class="brand" href="./" aria-label="Trailboard home"><svg viewBox="0 0 24 24" width="39" height="39" aria-hidden="true"><path fill="currentColor" d="M0 20 8.7 3.1 14.6 14.1 17.5 9 24 20H19.6L17.4 16.2 14.5 21 8.7 10.2 4 20Z"/><circle fill="#f89e54" cx="17" cy="5.5" r="2.9"/></svg>Trailboard</a>
+    <nav aria-label="Main">
+      <a href="./">Overview</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="guides.html" aria-current="location">Guides</a>
+    </nav>
+    <div class="extras">
+      <a class="support" href="https://ko-fi.com/webluke" aria-label="Support on Ko-fi"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21C8 17.4 2 13.5 2 8.3 2 2.2 9 1.6 12 6c3-4.4 10-3.8 10 2.3 0 5.2-6 9.1-10 12.7Z"/></svg><span>Support on Ko-fi</span></a>
+      <a href="https://github.com/webluke/trailboard-releases" aria-label="Trailboard releases on GitHub" title="Releases on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.2.8-.6v-2.1c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
+</svg></a>
+      <button type="button" id="theme" hidden aria-label="Switch to dark theme"><span class="light-only"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 14a9.25 9.25 0 1 1-11-11 7.8 7.8 0 0 0 11 11Z"/></svg></span><span class="dark-only"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap reading">
+  <div class="article-head">
+    <a class="backlink" href="guides.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 12H4m6-6-6 6 6 6"/></svg> All guides</a>
+    <h1>HTTPS tunnel</h1>
+    <p>Connect a phone or a remote computer through a new or existing Cloudflare Tunnel.</p>
+  </div>
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <a href="#4-connect-a-tunnel">Connect a tunnel</a>
+      <a href="#new-cloudflare-tunnel-on-this-nas">New Cloudflare tunnel on this NAS</a>
+      <a href="#existing-tunnel">Existing tunnel</a>
+      <a href="#5-verify-the-public-route-from-outside-your-lan">Verify the public route from outside your LAN</a>
+    </nav>
+    <div class="related">
+      <p class="eyebrow">Quick links</p>
+      <a href="downloads.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Trailboard</a>
+      <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/INSTALL-TrueNAS.md"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 3h9l5 5v13H5zm9 0v5h5M9 12h6m-6 4h5"/></svg>Offline TrueNAS guide</a>
+      <a href="https://github.com/webluke/trailboard-releases/issues"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.2.8-.6v-2.1c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
+</svg>Report an issue</a>
+    </div>
+  </aside>
+  <article class="prose" aria-label="HTTPS tunnel instructions">
+    <div class="notice">
+      <strong>Start with a working server</strong>
+      <p>Install <a href="server.html">Docker or TrueNAS</a> first. Check <a href="accounts.html#3-find-the-first-admin-code">local health and login responses</a> before making your API public. A tunnel is optional when you use only the Docker host.</p>
+    </div>
+    <h2 id="4-connect-a-tunnel">Connect a tunnel</h2>
+<p>Use a domain you control in Cloudflare DNS and choose a dedicated hostname, such as <code>boards.example.com</code>. A published route makes the API reachable on the internet. Keep the NAS administration UI, SSH and database private. No inbound port forwarding is needed. For restrictive firewalls check <a href="https://developers.cloudflare.com/tunnel/configuration/" rel="noreferrer">Cloudflare's outbound requirements</a> including TCP and UDP 7844.</p>
+<h3 id="new-cloudflare-tunnel-on-this-nas">New Cloudflare tunnel on this NAS</h3>
+<ol>
+<li>In the <a href="https://developers.cloudflare.com/tunnel/get-started/" rel="noreferrer">Cloudflare dashboard</a>, go to <strong>Networking → Tunnels → Create Tunnel</strong>, name it and select the Docker environment. Copy only the token value from the command shown after <code>--token</code>. Skip running that command because the following step manages the connector.</li>
+<li>In the dataset, run <code>bash server/prepare.sh --tunnel</code>. Paste the token into the hidden prompt. This writes <code>secrets/tunnel-token</code> and generates <code>server/compose-tunnel.local.yaml</code>. The generated YAML contains a path to the token. Keep the token itself out of shell history, Git, screenshots and the client.</li>
+<li>In TrueNAS Apps, <strong>edit the existing app</strong> and replace the YAML with the entire output of <code>cat server/compose-tunnel.local.yaml</code>. For a shell-managed install, run <code>docker compose -p trailboard -f server/compose-tunnel.local.yaml up -d --wait</code> instead. Use this file for subsequent operations. This adds the connector to the API network. It cannot join the database network through this configuration.</li>
+<li>Wait for the dashboard to report a connected tunnel. Under <strong>Routes → Add route → Published application</strong>, select your hostname. Set the service type to <strong>HTTP</strong>, URL <strong><code>trailboard-api:8080</code></strong> (combined value <code>http://trailboard-api:8080</code>). Leave the path blank so both <code>/health</code> and <code>/api/*</code> reach the server. Save. The <a href="https://developers.cloudflare.com/tunnel/concepts/routing/" rel="noreferrer">dashboard creates the DNS record</a>. Choose an unused hostname if a record conflicts.</li>
+</ol>
+<p>The connector uses <a href="https://developers.cloudflare.com/tunnel/reference/run-parameters/" rel="noreferrer">a token file</a> and a pinned image version. To rotate the token, follow Cloudflare's rotation process, replace the file privately, then recreate the connector so it picks up the new file. Update the connector image tag as part of maintenance. Rerunning the preparation script regenerates the local YAML from the templates. Reapply any custom port or network settings before deploying it.</p>
+<h3 id="existing-tunnel">Existing tunnel</h3>
+<p>Keep the two-service YAML. Add a published application route to the existing connector instead. The origin depends on where the connector runs.</p>
+<div aria-label="Connector location reference" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Connector location</th>
+<th scope="col">HTTP origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NAS host networking</td>
+<td><code>http://127.0.0.1:5188</code></td>
+</tr>
+<tr>
+<td>Container sharing the API's <code>edge</code> network</td>
+<td><code>http://trailboard-api:8080</code></td>
+</tr>
+<tr>
+<td>Separate network or different host</td>
+<td>Neither address works by default. Use the bundled connector or deliberately share a private network.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a connector already in Docker on this NAS, find the actual network name with <code>docker inspect "$api" --format '{{range $name, $net := .NetworkSettings.Networks}}{{println $name}}{{end}}'</code>. Add the network ending in <code>_edge</code> as an external network in the connector's own Compose configuration and attach its service to it, keeping its current networks. The example uses a placeholder for the discovered name. Keep the database network separate.</p>
+<pre tabindex="0"><code class="language-yaml">services:
+  cloudflared:
+    networks: [default, trailboard]
+networks:
+  trailboard:
+    external: true
+    name: ix-trailboard_edge
+</code></pre>
+<p>A connector's loopback address points to the connector itself in an isolated container. A host-network connector shares the NAS loopback interface.</p>
+<h2 id="5-verify-the-public-route-from-outside-your-lan">Verify the public route from outside your LAN</h2>
+<p>Use the real hostname in both checks. Expect <strong>200</strong> for readiness and <strong>401</strong> without a bearer token. The API returns <code>Cache-Control: no-store</code>. Bypass caching for this hostname, preserve the Authorization header and allow the API's HTTP methods.</p>
+<pre tabindex="0"><code class="language-bash">curl -sS -o /dev/null -w '%{http_code}\n' https://boards.example.com/health
+curl -sS -o /dev/null -w '%{http_code}\n' https://boards.example.com/api/sync
+</code></pre>
+<p>On your phone, switch off Wi-Fi for this check. Open <strong>Settings → Workspace account</strong>, enter <code>https://boards.example.com</code> without <code>/api</code>, and use the latest setup code if this is the first device. Otherwise request a personal link code from an existing device. Create a test project, select <strong>Sync now</strong>, link a second device and verify the project appears. Device-only projects stay local until you copy and sync them.</p>
+<div aria-label="Symptom reference" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Symptom</th>
+<th scope="col">First check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local 503 or unhealthy service</td>
+<td>Inspect <code>docker logs --tail 80 "$db"</code> and <code>docker logs --tail 80 "$api"</code>. Check POSIX permissions and the original database secrets.</td>
+</tr>
+<tr>
+<td>Public 502 with local 200</td>
+<td>Check the connector's network, HTTP scheme and port. A container on the edge network needs <code>trailboard-api:8080</code>.</td>
+</tr>
+<tr>
+<td>302 redirect, HTML sign-in or interactive challenge</td>
+<td>Trailboard does not follow browser login flows. Use a compatible tunnel policy or private network. Do not embed Cloudflare Access secrets in mobile clients.</td>
+</tr>
+<tr>
+<td>Too many code attempts (429)</td>
+<td>Wait a minute before trying again. All devices on this server share a limit for new sign-ins. Existing sessions can still sync.</td>
+</tr>
+<tr>
+<td>401 on an authenticated sync</td>
+<td>Check that the proxy forwards Authorization. A reset device needs a new code.</td>
+</tr>
+</tbody>
+</table></div>
+
+    <p>After verification, open Trailboard and <a href="accounts.html">connect to the server</a> using its HTTPS address.</p>
+    <nav class="next-guide" aria-label="Continue reading">
+      <a href="updates.html"><span><small>Next guide</small>Updates &amp; backups</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap footer-main">
+    <div><a class="brand" href="./" aria-label="Trailboard home"><svg viewBox="0 0 24 24" width="39" height="39" aria-hidden="true"><path fill="currentColor" d="M0 20 8.7 3.1 14.6 14.1 17.5 9 24 20H19.6L17.4 16.2 14.5 21 8.7 10.2 4 20Z"/><circle fill="#f89e54" cx="17" cy="5.5" r="2.9"/></svg>Trailboard</a><p>Project boards that work offline.</p></div>
+    <nav aria-label="Footer">
+      <a href="downloads.html">Downloads</a>
+      <a href="guides.html">Setup guides</a>
+      <a href="https://github.com/webluke/trailboard-releases/releases">All releases <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a href="https://github.com/webluke/trailboard-releases/issues">Report an issue <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+    <a class="support" href="https://ko-fi.com/webluke"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21C8 17.4 2 13.5 2 8.3 2 2.2 9 1.6 12 6c3-4.4 10-3.8 10 2.3 0 5.2-6 9.1-10 12.7Z"/></svg>Support on Ko-fi</a>
+  </div>
+</footer>
+</body>
+</html>

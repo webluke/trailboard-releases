@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#183c32">
+  <title>Updates &amp; backups · Trailboard guides</title>
+  <meta name="description" content="Update the apps, back up your database and move an earlier server to the Docker image.">
+  <link rel="canonical" href="https://trailboard.webluke.net/updates.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trailboard">
+  <meta property="og:title" content="Updates &amp; backups · Trailboard guides">
+  <meta property="og:description" content="Update the apps, back up your database and move an earlier server to the Docker image.">
+  <meta property="og:url" content="https://trailboard.webluke.net/updates.html">
+  <meta property="og:image" content="https://trailboard.webluke.net/images/columns.png">
+  <meta property="og:image:alt" content="Alpine weekend board in Trailboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/app-icon.png">
+  <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const saved = localStorage.getItem("trailboard-color");
+      document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="updates">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wrap topbar">
+    <a class="brand" href="./" aria-label="Trailboard home"><svg viewBox="0 0 24 24" width="39" height="39" aria-hidden="true"><path fill="currentColor" d="M0 20 8.7 3.1 14.6 14.1 17.5 9 24 20H19.6L17.4 16.2 14.5 21 8.7 10.2 4 20Z"/><circle fill="#f89e54" cx="17" cy="5.5" r="2.9"/></svg>Trailboard</a>
+    <nav aria-label="Main">
+      <a href="./">Overview</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="guides.html" aria-current="location">Guides</a>
+    </nav>
+    <div class="extras">
+      <a class="support" href="https://ko-fi.com/webluke" aria-label="Support on Ko-fi"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21C8 17.4 2 13.5 2 8.3 2 2.2 9 1.6 12 6c3-4.4 10-3.8 10 2.3 0 5.2-6 9.1-10 12.7Z"/></svg><span>Support on Ko-fi</span></a>
+      <a href="https://github.com/webluke/trailboard-releases" aria-label="Trailboard releases on GitHub" title="Releases on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.2.8-.6v-2.1c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
+</svg></a>
+      <button type="button" id="theme" hidden aria-label="Switch to dark theme"><span class="light-only"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 14a9.25 9.25 0 1 1-11-11 7.8 7.8 0 0 0 11 11Z"/></svg></span><span class="dark-only"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap reading">
+  <div class="article-head">
+    <a class="backlink" href="guides.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 12H4m6-6-6 6 6 6"/></svg> All guides</a>
+    <h1>Updates &amp; backups</h1>
+    <p>Update the apps, back up your database and move an earlier server to the Docker image.</p>
+  </div>
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <a href="#update-a-desktop-app">Update a desktop app</a>
+      <a href="#update-a-phone-or-tablet">Update a phone or tablet</a>
+      <a href="#before-changing-the-server">Before changing the server</a>
+      <a href="#6-back-up-verify-and-upgrade">Back up, verify and upgrade</a>
+      <a href="#pull-an-api-update">Pull an API update</a>
+    </nav>
+    <div class="related">
+      <p class="eyebrow">Quick links</p>
+      <a href="downloads.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Trailboard</a>
+      <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/INSTALL-TrueNAS.md"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 3h9l5 5v13H5zm9 0v5h5M9 12h6m-6 4h5"/></svg>Offline TrueNAS guide</a>
+      <a href="https://github.com/webluke/trailboard-releases/issues"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.2.8-.6v-2.1c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
+</svg>Report an issue</a>
+    </div>
+  </aside>
+  <article class="prose" aria-label="Updates &amp; backups instructions">
+    <div class="notice">
+      <strong>Updating the API?</strong>
+      <p><a href="#before-changing-the-server">Back up your database</a>, then <a href="#pull-an-api-update">pull and apply the new API image</a>.</p>
+    </div>
+    <h2 id="update-a-desktop-app">Update a desktop app</h2>
+<p><strong>Settings → Updates</strong> shows your version and the last successful check. Choose <strong>Check now</strong> or leave <strong>Check daily on GitHub</strong> on. The app checks every 24 hours while it’s running. GitHub receives a network request including your IP address. Your boards, server address and account details stay out of the request.</p>
+<p><img alt="Desktop software updates with the daily check enabled" class="screen" height="800" loading="lazy" src="images/updates.png" width="1200"/></p>
+<p>When a new version is available, choose <strong>Review</strong> and read the release notes. You can dismiss the notice and keep working. Downloading and installing require your approval. Trailboard checks the manifest signature and the file checksum before opening any installer.</p>
+<ul>
+<li><strong>Windows MSI</strong> — Choose <strong>Install and close</strong>. Reopen Trailboard from Start when setup finishes.</li>
+<li><strong>Debian package</strong> — Choose <strong>Install update</strong> and approve any system prompt from PackageKit. If the package manager cannot finish, open the verified package in your software installer. Then restart Trailboard.</li>
+<li><strong>Mac</strong> — An app in Applications can update in place when macOS approves it and your account has write access. For this ad hoc build, expect Finder to open the disk image. Quit Trailboard and drag the new app into Applications. <a href="https://support.apple.com/en-us/102445" rel="noreferrer">Read Apple’s guidance</a> if macOS blocks it.</li>
+<li><strong>Portable ZIP or tar.gz</strong> — Choose <strong>Download archive</strong>, close the old app and extract the new copy into a fresh folder.</li>
+</ul>
+<p>The stable channel offers only newer stable versions. If verification fails, keep your current copy and <a href="downloads.html#verify">check the official download</a>.</p>
+<h2 id="update-a-phone-or-tablet">Update a phone or tablet</h2>
+<p>On Android, download the <a href="downloads.html#android">signed APK</a> and open it over your existing release. Keep the current installation and local data. Android requires a matching signing certificate.</p>
+<p>Development builds on iPhone require a new signed install. Trailboard has no public App Store or Google Play listing yet.</p>
+<h2 id="before-changing-the-server">Before changing the server</h2>
+<p>Run the backup commands from your Trailboard dataset on the Docker host. Use <code>docker ps</code> to find the PostgreSQL container name. For example, a shell-managed installation usually uses <code>db=trailboard-db-1</code>. A TrueNAS app might use <code>db=ix-trailboard-db-1</code>. Set the <code>db</code> variable to your actual name in the same shell.</p>
+<h2 id="6-back-up-verify-and-upgrade">Back up, verify and upgrade</h2>
+<p>From the dataset, with <code>db</code> set to the correct database container, run a logical backup. Protect dumps as carefully as credentials. They contain board contents and the records that authorize linked devices. A restored backup can restore a previously revoked login.</p>
+<pre tabindex="0"><code class="language-bash">umask 077
+dump="backups/trailboard-$(date -u +%Y%m%dT%H%M%SZ).dump"
+docker exec "$db" pg_dump -U postgres -d trailboard -Fc &gt; "$dump" &amp;&amp;
+  docker exec -i "$db" pg_restore --list &lt; "$dump" &gt; /dev/null &amp;&amp;
+  sha256sum "$dump"
+</code></pre>
+<p>A readable table of contents is only an initial check. Test recovery using a <strong>separate empty PostgreSQL 17 database</strong> with the <code>trailboard</code> role, for example in a disposable installation. Set <code>test_db</code> to that disposable PostgreSQL container. These commands leave the live database alone.</p>
+<pre tabindex="0"><code class="language-bash">docker exec "$test_db" createdb -U postgres -O trailboard -T template0 restore_test &amp;&amp;
+  docker exec -i "$test_db" pg_restore -U postgres --exit-on-error -d restore_test &lt; "$dump" &amp;&amp;
+  docker exec "$test_db" psql -U postgres -d restore_test -c 'SELECT count(*) FROM "Users"'
+</code></pre>
+<h3 id="pull-an-api-update">Pull an API update</h3>
+<p>Read the <a href="https://github.com/webluke/trailboard-releases/releases" rel="noreferrer">release notes</a> and take the backup above first. The supplied <code>ghcr.io/webluke/trailboard-api:latest</code> tag follows stable releases. Docker can pull it anonymously. An update takes effect when the API container is recreated. Trailboard does not schedule unattended updates or change PostgreSQL versions. For a fixed build, use <code>ghcr.io/webluke/trailboard-api:1.0.0</code> or the digest from that release.</p>
+<p><strong>TrueNAS Apps</strong> — Under <a href="https://apps.truenas.com/managing-apps/managing-installed-apps/" rel="noreferrer">Apps → Installed</a>, edit the <strong>existing</strong> Trailboard app. The most predictable way to update is to replace <code>services.api.image</code> with the exact version tag from the new release and save. For example, the image line for this release is <code>image: ghcr.io/webluke/trailboard-api:1.0.0</code>. Keep the remaining YAML in place. Change that tag again at the next upgrade. When following <code>:latest</code>, pull the new image and redeploy the app using the TrueNAS controls for your version. Check the running image after deployment. Updating the YAML file on disk alone has no effect on a UI-managed app.</p>
+<p><strong>Docker Compose from the shell</strong> — Run in the original dataset for a shell-managed install. Set <code>file=server/compose-tunnel.local.yaml</code> if using the bundled tunnel. If you pinned a version in your YAML, change the pin before pulling.</p>
+<pre tabindex="0"><code class="language-bash">file=server/compose.local.yaml
+docker compose -p trailboard -f "$file" config --quiet &amp;&amp;
+  docker compose -p trailboard -f "$file" pull api &amp;&amp;
+  docker compose -p trailboard -f "$file" up -d --no-deps --wait api &amp;&amp;
+  curl -fsS http://127.0.0.1:5188/health
+</code></pre>
+<p><a href="https://docs.docker.com/reference/cli/docker/compose/pull/" rel="noreferrer">Pull</a> downloads the image. <a href="https://docs.docker.com/reference/cli/docker/compose/up/" rel="noreferrer">Up</a> applies it to the API. The existing database and tunnel keep running. Adjust the port if you customized it. A failed pull leaves your running API alone. If the new API fails, inspect the logs and consult the release notes before reverting. A schema change can require restoring the matching database backup.</p>
+<p>For either method, get the current API container name as in <a href="accounts.html#3-find-the-first-admin-code">Find the first admin code</a>. Check the image version, verify the local and public health endpoints, then sync a linked device.</p>
+<pre tabindex="0"><code class="language-bash">docker inspect "$api" --format '{{index .Config.Labels "org.opencontainers.image.version"}}'
+docker inspect "$api" --format '{{.Image}}'
+</code></pre>
+<p>Plan PostgreSQL major version changes separately. If you need to stop syncing, stop the app in TrueNAS or run <code>docker compose -p trailboard -f server/compose.local.yaml down</code> for the shell deployment. Substitute the tunnel YAML when applicable. Keep your data, secrets and backups in place.</p>
+
+    <nav class="next-guide" aria-label="Continue reading">
+      <a href="guides.html"><span><small>More help</small>All setup guides</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap footer-main">
+    <div><a class="brand" href="./" aria-label="Trailboard home"><svg viewBox="0 0 24 24" width="39" height="39" aria-hidden="true"><path fill="currentColor" d="M0 20 8.7 3.1 14.6 14.1 17.5 9 24 20H19.6L17.4 16.2 14.5 21 8.7 10.2 4 20Z"/><circle fill="#f89e54" cx="17" cy="5.5" r="2.9"/></svg>Trailboard</a><p>Project boards that work offline.</p></div>
+    <nav aria-label="Footer">
+      <a href="downloads.html">Downloads</a>
+      <a href="guides.html">Setup guides</a>
+      <a href="https://github.com/webluke/trailboard-releases/releases">All releases <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a href="https://github.com/webluke/trailboard-releases/issues">Report an issue <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+    <a class="support" href="https://ko-fi.com/webluke"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21C8 17.4 2 13.5 2 8.3 2 2.2 9 1.6 12 6c3-4.4 10-3.8 10 2.3 0 5.2-6 9.1-10 12.7Z"/></svg>Support on Ko-fi</a>
+  </div>
+</footer>
+</body>
+</html>
