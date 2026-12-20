@@ -1,0 +1,89 @@
+# Fresh Trailboard install with a separate HTTPS proxy or tunnel.
+# Replace /mnt/tank/apps/trailboard with your private dataset path.
+# Point your proxy at http://NAS-LAN-IP:5188 and keep this HTTP port off the internet.
+# Keep the postgres directory private. It holds both the database and its passwords.
+volumes:
+  appkey: {}
+
+networks:
+  database:
+    internal: true
+  edge: {}
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    networks: [database]
+    environment:
+      POSTGRES_DB: trailboard
+      PGDATA: /var/lib/postgresql/data/pgdata
+      POSTGRES_PASSWORD_FILE: /var/lib/postgresql/data/db-admin
+    volumes:
+      - /mnt/tank/apps/trailboard/postgres:/var/lib/postgresql/data
+      - appkey:/appkey
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        cd /var/lib/postgresql/data
+        if [ ! -s pgdata/PG_VERSION ]; then
+          if [ -e PG_VERSION ] || [ -e db-app ] || [ -e db-admin ] || [ -e /appkey/password ]; then
+            echo 'Incomplete database storage. Check the original postgres directory.' >&2
+            exit 1
+          fi
+          (umask 077
+           head -c 48 /dev/urandom | base64 > db-admin
+           head -c 48 /dev/urandom | base64 > db-app)
+          chown postgres:postgres db-admin db-app
+          cat > /docker-entrypoint-initdb.d/10-trailboard.sql <<'SQL'
+        \set app_password `cat /var/lib/postgresql/data/db-app`
+        CREATE ROLE trailboard LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+        ALTER DATABASE trailboard OWNER TO trailboard;
+        SQL
+        fi
+        if [ ! -s db-admin ] || [ ! -s db-app ]; then
+          echo 'Restore the original db-admin and db-app files for this database.' >&2
+          exit 1
+        fi
+        install -m 0444 db-app /appkey/password.new
+        mv -f /appkey/password.new /appkey/password
+        exec docker-entrypoint.sh postgres
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "trailboard"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    image: ghcr.io/webluke/trailboard-api:1.0.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Trailboard: "Host=db;Database=trailboard;Username=trailboard"
+      Trailboard__DatabasePasswordFile: /appkey/password
+    volumes:
+      - appkey:/appkey:ro
+    networks:
+      database: {}
+      edge:
+        aliases: [trailboard-api]
+    ports:
+      - "5188:8080"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8080
+          printf 'GET /health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+          grep -q '^HTTP/1.1 200 ' <&3
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6

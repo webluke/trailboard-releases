@@ -2,9 +2,30 @@
 
 This guide is for an x86-64 TrueNAS SCALE system using Docker (24.10 or newer). The two services are the [Trailboard API image](https://github.com/users/webluke/packages/container/package/trailboard-api) and PostgreSQL 17. You can add a Cloudflare connector for remote access. The board runs in the desktop or mobile app. A 404 when visiting the API root in a browser is normal.
 
-- **New server** — Start at [step 1](#1-choose-the-storage-location). Put the two downloaded files on the NAS once.
+- **New server** — [Install via YAML](#install-via-yaml) from the dashboard or use the [archive and shell method](#1-choose-the-storage-location).
 - **Updating a server** — [Pull an API update](#pull-an-api-update). No new server archive is needed for an ordinary image update.
 - **Adding someone** — An admin can [create an invite](#add-a-user-and-share-a-project) in Trailboard.
+
+## Install via YAML
+
+Use this method for a **fresh TrueNAS SCALE 24.10+ installation** on x86-64 with an existing HTTPS proxy or tunnel on another machine. TrueNAS pulls the public [Trailboard API image](https://github.com/users/webluke/packages/container/package/trailboard-api) and PostgreSQL 17. No terminal, server archive, GitHub sign-in or tunnel token is required on the NAS.
+
+1. **Choose storage.** Select an Apps pool if prompted. Choose an empty, private location such as `/mnt/tank/apps/trailboard`. For separate snapshots, create a **Generic** dataset with POSIX permissions under **Datasets** first. Keep it off SMB and NFS shares.
+2. **Open [Apps → Discover Apps → ⋮ → Install via YAML](https://apps.truenas.com/managing-apps/installing-custom-apps/)** and name the app `trailboard`. Paste the complete YAML. Replace `/mnt/tank/apps/trailboard` with your location, keeping the final `/postgres`.
+3. **Save and wait for both containers to become healthy.** TrueNAS creates the storage directory on first start. PostgreSQL generates two random passwords. The API uses a separate database account without superuser privileges. Docker publishes API port 5188 on the NAS interfaces. PostgreSQL stays private.
+
+[Open the YAML file](https://trailboard.webluke.net/trailboard.yaml) · [View on GitHub](https://github.com/webluke/trailboard-releases/blob/main/trailboard.yaml)
+
+### Connect your proxy and first device
+
+1. Any device that can reach the NAS on TCP 5188 can reach the API. Keep the HTTP connection on a trusted network, block direct internet access to this port and use HTTPS for clients. Reserve a stable NAS LAN address.
+2. Point a dedicated hostname such as `boards.example.com` at **`http://192.168.1.50:5188`**, substituting the NAS IP. In [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/), open **Networking → Tunnels → your existing tunnel → Routes → Add route → Published application**. Choose **HTTP**, enter `192.168.1.50:5188` and leave the path blank. Other proxies should forward all paths, HTTP methods and the Authorization header. Disable caching and browser login challenges for this hostname.
+3. Visit `https://boards.example.com/health` using your hostname. Expect HTTP 200. A blank page is normal. Under **Apps → Installed → trailboard → Workloads**, open **api → View Logs** and find the latest **Trailboard first admin code**. Keep this 12-character code private. An API restart replaces an unused code.
+4. In Trailboard, open **Settings → Workspace account**, enter the base address `https://boards.example.com` and the code, then choose **Connect**. Choose your username and display name. Use **Server users** to invite others.
+
+**Backups and updates.** Keep the entire `postgres` folder together, including `pgdata`, `db-admin` and `db-app`. For a cold backup, stop the app in TrueNAS, snapshot the dataset, start the app and replicate the snapshot to separate storage. To update, edit the same app and change the version on the `ghcr.io/webluke/trailboard-api` image line. Preserve the path, IP and PostgreSQL major version.
+
+This completes the dashboard installation. The archive instructions below are a separate setup method.
 
 ## 1. Choose the storage location
 
@@ -132,7 +153,7 @@ The connector uses [a token file](https://developers.cloudflare.com/tunnel/refer
 
 ### Existing tunnel
 
-Keep the two-service YAML. Add a published application route to the existing connector instead. The origin depends on where the connector runs.
+For a dashboard-only installation, use the NAS LAN IP and port 5188 as described under [Connect your proxy and first device](#connect-your-proxy-and-first-device). For the archive method, keep the two-service YAML. The origin depends on where the connector runs.
 
 | Connector location | HTTP origin |
 | --- | --- |

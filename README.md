@@ -15,7 +15,8 @@ Plan a weekend trip, a launch, or your next project on a board that works offlin
 | Linux · x64 | [Portable tar.gz](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-linux-x64.tar.gz) | Extract the archive and run `./Trailboard/Trailboard.App.Desktop`. Both Linux packages use X11 or XWayland. |
 | Mac · Apple silicon | [Disk image](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-osx-arm64.dmg) | Drag Trailboard to Applications. Gatekeeper rejected this ad hoc build during testing. It lacks Developer ID signing and notarization. [Apple’s guidance](https://support.apple.com/en-us/102445) |
 | Android · 64-bit | [Signed APK](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-android.apk) | Open the APK on Android 7 or newer. Supports ARM64 and x86-64. |
-| Docker · Linux x64 | [Server setup files](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-server-linux-x64.tar.gz) · [API image](https://github.com/users/webluke/packages/container/package/trailboard-api) | Download [SHA256SUMS](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS) too. Follow the [TrueNAS and tunnel guide](INSTALL-TrueNAS.md) or the [Compose steps](#run-your-own-server). |
+| TrueNAS SCALE · x64 | [Copy YAML](https://trailboard.webluke.net/server.html#install-via-yaml) · [YAML file](trailboard.yaml) | [Install via YAML](INSTALL-TrueNAS.md#install-via-yaml) from the dashboard with the public GitHub image. |
+| Docker · Linux x64 | [Server setup files](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/Trailboard-1.0.0-server-linux-x64.tar.gz) · [API image](https://github.com/users/webluke/packages/container/package/trailboard-api) | Download [SHA256SUMS](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS) too. Follow the [Compose steps](#run-your-own-server). |
 
 [Release notes](https://github.com/webluke/trailboard-releases/releases/tag/v1.0.0) · [Get updates](#get-updates) · [First admin](#connect-the-first-admin) · [Add a user](#add-a-user-and-share-a-project) · [Verify a download](#verify-a-download) · [All releases](https://github.com/webluke/trailboard-releases/releases)
 
@@ -57,7 +58,7 @@ An update waits for you to choose **Review** and approve the download. You can d
 
 The public website at `trailboard.webluke.net` hosts downloads and guides. For sync, enter the separate address of your own Trailboard API.
 
-**TrueNAS SCALE** users can follow the [complete installation and tunnel guide](INSTALL-TrueNAS.md), including where to put the files, how to use Apps and how to back up PostgreSQL. [Save an offline copy of the guide](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/INSTALL-TrueNAS.md).
+**TrueNAS SCALE** — [Install via YAML](INSTALL-TrueNAS.md#install-via-yaml) with the [standalone configuration](trailboard.yaml). Set the dataset path in TrueNAS, then point your proxy at port 5188. No shell, archive or GitHub login is required. The [offline archive guide](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/INSTALL-TrueNAS.md) covers the separate file-based method.
 
 For a **fresh Linux x64 Docker Compose installation**, place the server archive and [SHA256SUMS](https://github.com/webluke/trailboard-releases/releases/download/v1.0.0/SHA256SUMS) in an empty, private directory. Run these commands there in Bash with Docker Compose v2, OpenSSL and curl installed. The archive contains the setup scripts and Compose files. Docker downloads the compiled Trailboard API and PostgreSQL images on first startup.
 
