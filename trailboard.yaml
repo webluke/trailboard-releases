@@ -56,7 +56,7 @@ services:
       retries: 20
 
   api:
-    image: ghcr.io/webluke/trailboard-api:1.0.0
+    image: ghcr.io/webluke/trailboard-api:1.1.0
     restart: unless-stopped
     depends_on:
       db:
