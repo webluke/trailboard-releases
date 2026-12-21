@@ -25,6 +25,8 @@ Use this method for a **fresh TrueNAS SCALE 24.10+ installation** on x86-64 with
 
 **Backups and updates.** Keep the entire `postgres` folder together, including `pgdata`, `db-admin` and `db-app`. For a cold backup, stop the app in TrueNAS, snapshot the dataset, start the app and replicate the snapshot to separate storage. To update, edit the same app and change the version on the `ghcr.io/webluke/trailboard-api` image line. Preserve the path, IP and PostgreSQL major version.
 
+**Coming from 1.0?** Sync each device first if possible and close Trailboard. Make the backup above, update the existing API to `ghcr.io/webluke/trailboard-api:1.1.0`, then update each app in place. Keep the current PostgreSQL volume and credentials. The first start converts card labels automatically. See the [upgrade guide](https://trailboard.webluke.net/updates.html) before rolling back.
+
 This completes the dashboard installation. The archive instructions below are a separate setup method.
 
 ## 1. Choose the storage location
@@ -33,14 +35,14 @@ This completes the dashboard installation. The archive instructions below are a 
 2. Open [Trailboard releases](https://github.com/webluke/trailboard-releases/releases) and download **the server archive and SHA256SUMS** from the same release. Copy only these two files into the dataset. The automatic source archives contain the public guides and screenshots. The example mount point is `/mnt/tank/apps/trailboard`. Replace it with your actual path. If you already use SSH on your private network, run this from the download folder on your computer, replacing the username, NAS hostname and path.
 
    ```sh
-   scp Trailboard-1.0.1-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
+   scp Trailboard-1.1.0-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
    ```
 
 3. Open a Bash shell on the NAS with permission to manage Docker and this dataset. Use the same administrator throughout. Verify the archive before extraction. Stop on any error. These commands are for a fresh install.
 
 ```bash
 cd /mnt/tank/apps/trailboard
-archive=Trailboard-1.0.1-server-linux-x64.tar.gz
+archive=Trailboard-1.1.0-server-linux-x64.tar.gz
 awk -v f="$archive" '$2 == f {print}' SHA256SUMS | sha256sum --check - &&
   test ! -e server &&
   (umask 022 && tar --no-same-owner -xzf "$archive") &&
@@ -218,9 +220,11 @@ docker exec "$test_db" createdb -U postgres -O trailboard -T template0 restore_t
 
 ### Pull an API update
 
-Read the [release notes](https://github.com/webluke/trailboard-releases/releases) and take the backup above first. The supplied `ghcr.io/webluke/trailboard-api:latest` tag follows stable releases. Docker can pull it anonymously. An update takes effect when the API container is recreated. Trailboard does not schedule unattended updates or change PostgreSQL versions. For a fixed build, use `ghcr.io/webluke/trailboard-api:1.0.0` or the digest from that release.
+**Moving from 1.0 to 1.1** requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.
 
-**TrueNAS Apps** — Under [Apps → Installed](https://apps.truenas.com/managing-apps/managing-installed-apps/), edit the **existing** Trailboard app. The most predictable way to update is to replace `services.api.image` with the exact version tag from the new release and save. For example, the image line for this release is `image: ghcr.io/webluke/trailboard-api:1.0.0`. Keep the remaining YAML in place. Change that tag again at the next upgrade. When following `:latest`, pull the new image and redeploy the app using the TrueNAS controls for your version. Check the running image after deployment. Updating the YAML file on disk alone has no effect on a UI-managed app.
+Read the [release notes](https://github.com/webluke/trailboard-releases/releases) and take the backup above first. The supplied `ghcr.io/webluke/trailboard-api:latest` tag follows stable releases. Docker can pull it anonymously. An update takes effect when the API container is recreated. Trailboard does not schedule unattended updates or change PostgreSQL versions. For a fixed build, use `ghcr.io/webluke/trailboard-api:1.1.0` or the digest from that release.
+
+**TrueNAS Apps** — Under [Apps → Installed](https://apps.truenas.com/managing-apps/managing-installed-apps/), edit the **existing** Trailboard app. The most predictable way to update is to replace `services.api.image` with the exact version tag from the new release and save. For example, the image line for this release is `image: ghcr.io/webluke/trailboard-api:1.1.0`. Keep the remaining YAML in place. Change that tag again at the next upgrade. When following `:latest`, pull the new image and redeploy the app using the TrueNAS controls for your version. Check the running image after deployment. Updating the YAML file on disk alone has no effect on a UI-managed app.
 
 **Docker Compose from the shell** — Run in the original dataset for a shell-managed install. Set `file=server/compose-tunnel.local.yaml` if using the bundled tunnel. If you pinned a version in your YAML, change the pin before pulling.
 
