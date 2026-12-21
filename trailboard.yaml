@@ -56,7 +56,8 @@ services:
       retries: 20
 
   api:
-    image: ghcr.io/webluke/trailboard-api:1.1.0
+    # Follow stable releases. Apply updates from the installed app in TrueNAS.
+    image: ghcr.io/webluke/trailboard-api:latest
     restart: unless-stopped
     depends_on:
       db:

@@ -10,7 +10,7 @@ Plan a weekend trip, a launch, or your next project on a board that works offlin
 
 **New in 1.1.0** · Pick a color and an icon or emoji for projects, boards, columns and cards. Add multiple labels to a card and reuse them across every board in the same project.
 
-**Upgrading from 1.0?** Local workspaces upgrade when you open the app. For sync, [update the server and every linked app](https://trailboard.webluke.net/updates.html). Sync and close the old apps if possible, back up the database, update the existing API to 1.1.0, then install the apps in place.
+**Upgrading from 1.0?** Local workspaces upgrade when you open the app. For sync, [update the server and every linked app](https://trailboard.webluke.net/updates.html). Sync and close the old apps if possible, back up the database, update the existing API using the `latest` tag, then install the apps in place.
 
 | Platform | Download | Get started |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ An update waits for you to choose **Review** and approve the download. You can d
 
 **Mobile** — For a direct Android install, download the new signed APK and open it over the previous release. Keep your app data. Development installs on iPhone require a new signed build. Store-managed updates will be available when Trailboard ships through [Google Play](https://support.google.com/googleplay/answer/113412?hl=en) or the [App Store](https://support.apple.com/en-us/102629).
 
-**Server** — Docker pulls `ghcr.io/webluke/trailboard-api:latest` without a login. This tag follows stable server releases. To pin the tested server, use `ghcr.io/webluke/trailboard-api:1.1.0`. An ordinary update only replaces the API container. [See how to update TrueNAS and Compose](INSTALL-TrueNAS.md#pull-an-api-update).
+**Server** — The TrueNAS YAML and Docker Compose archive use `ghcr.io/webluke/trailboard-api:latest` for stable API releases. Switch a numbered API tag to `latest` once, then [apply updates](INSTALL-TrueNAS.md#pull-an-api-update) when you’re ready. No registry login or further YAML edits are needed. To pin this release, use `ghcr.io/webluke/trailboard-api:1.1.0`.
 
 ## Run your own server
 
