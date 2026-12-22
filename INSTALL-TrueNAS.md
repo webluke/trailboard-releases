@@ -3,7 +3,7 @@
 This guide is for an x86-64 TrueNAS SCALE system using Docker (24.10 or newer). The two services are the [Trailboard API image](https://github.com/users/webluke/packages/container/package/trailboard-api) and PostgreSQL 17. You can add a Cloudflare connector for remote access. The board runs in the desktop or mobile app. A 404 when visiting the API root in a browser is normal.
 
 - **New server** — [Install via YAML](#install-via-yaml) from the dashboard or use the [archive and shell method](#1-choose-the-storage-location).
-- **Updating a server** — [Pull an API update](#pull-an-api-update). Both install methods use `ghcr.io/webluke/trailboard-api:latest` for stable releases. To stay on the exact API tested for this release, use `ghcr.io/webluke/trailboard-api:1.1.1` instead.
+- **Updating a server** — [Pull an API update](#pull-an-api-update). Both install methods use `ghcr.io/webluke/trailboard-api:latest` for stable releases. To stay on the exact API tested for this release, use `ghcr.io/webluke/trailboard-api:1.1.2` instead.
 - **Adding someone** — An admin can [create an invite](#add-a-user-and-share-a-project) in Trailboard.
 
 ## Install via YAML
@@ -20,7 +20,7 @@ Use this method for a **fresh TrueNAS SCALE 24.10+ installation** on x86-64 with
 
 1. Any device that can reach the NAS on TCP 5188 can reach the API. Keep the HTTP connection on a trusted network, block direct internet access to this port and use HTTPS for clients. Reserve a stable NAS LAN address.
 2. Point a dedicated hostname such as `boards.example.com` at **`http://192.168.1.50:5188`**, substituting the NAS IP. In [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/), open **Networking → Tunnels → your existing tunnel → Routes → Add route → Published application**. Choose **HTTP**, enter `192.168.1.50:5188` and leave the path blank. Other proxies should forward all paths, HTTP methods and the Authorization header. Disable caching and browser login challenges for this hostname.
-3. Visit `https://boards.example.com/health` using your hostname. Expect HTTP 200. A blank page is normal. Under **Apps → Installed → trailboard → Workloads**, open **api → View Logs** and find the latest **Trailboard first admin code**. Keep this 12-character code private. An API restart replaces an unused code.
+3. Visit `https://boards.example.com/health` using your hostname. Expect HTTP 200 with `status` set to `healthy` and `version` showing the running API release. Under **Apps → Installed → trailboard → Workloads**, open **api → View Logs** and find the latest **Trailboard first admin code**. Keep this 12-character code private. An API restart replaces an unused code.
 4. In Trailboard, open **Settings → Workspace account**, enter the base address `https://boards.example.com` and the code, then choose **Connect**. Choose your username and display name. Use **Server users** to invite others.
 
 **Backups and updates.** Keep the entire `postgres` folder together, including `pgdata`, `db-admin` and `db-app`. For a cold backup, stop the app in TrueNAS, snapshot the dataset, start the app and replicate the snapshot to separate storage. The YAML follows stable API releases. When TrueNAS detects an update, select **Apps → Installed → trailboard → ⋮ → Update**. Keep the storage path, network settings and PostgreSQL major version unchanged. [See the update steps](#pull-an-api-update).
@@ -35,14 +35,14 @@ This completes the dashboard installation. The archive instructions below are a 
 2. Open [Trailboard releases](https://github.com/webluke/trailboard-releases/releases) and download **the server archive and SHA256SUMS** from the same release. Copy only these two files into the dataset. The automatic source archives contain the public guides and screenshots. The example mount point is `/mnt/tank/apps/trailboard`. Replace it with your actual path. If you already use SSH on your private network, run this from the download folder on your computer, replacing the username, NAS hostname and path.
 
    ```sh
-   scp Trailboard-1.1.1-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
+   scp Trailboard-1.1.2-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
    ```
 
 3. Open a Bash shell on the NAS with permission to manage Docker and this dataset. Use the same administrator throughout. Verify the archive before extraction. Stop on any error. These commands are for a fresh install.
 
 ```bash
 cd /mnt/tank/apps/trailboard
-archive=Trailboard-1.1.1-server-linux-x64.tar.gz
+archive=Trailboard-1.1.2-server-linux-x64.tar.gz
 awk -v f="$archive" '$2 == f {print}' SHA256SUMS | sha256sum --check - &&
   test ! -e server &&
   (umask 022 && tar --no-same-owner -xzf "$archive") &&
@@ -220,9 +220,9 @@ docker exec "$test_db" createdb -U postgres -O trailboard -T template0 restore_t
 
 ### Pull an API update
 
-**Updating from 1.1.0?** Pull the 1.1.1 API first. Your current 1.1.0 apps can still sync with it. Then update the apps in place. A 1.1.1 app keeps edits locally while connected to an older server. After the server update, select **Sync now**. Server 1.1.1 needs no new database, paths or YAML settings.
+**Updating from 1.1.0 or 1.1.1?** Pull and apply the 1.1.2 API first. Your current apps can still sync with it. Keep the same database, paths and credentials. Update the apps in place to see **Server version** in Settings.
 
-**Moving from 1.0 to 1.1.1** requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1.1 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.
+**Moving from 1.0 to 1.1.2** requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1.2 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.
 
 Read the [release notes](https://github.com/webluke/trailboard-releases/releases) and take the backup above first. Both install methods use `ghcr.io/webluke/trailboard-api:latest` for stable releases. Publishing a new image leaves your running server unchanged until you apply the update. Leave PostgreSQL on `postgres:17-alpine`.
 
@@ -230,7 +230,8 @@ Read the [release notes](https://github.com/webluke/trailboard-releases/releases
 
 1. **Switch once if you have a version number.** Under **Apps → Installed → trailboard → Edit**, find `services.api.image`. Change only that line to `image: ghcr.io/webluke/trailboard-api:latest` and save. Keep your existing data path, passwords and ports. Skip this step if you already use `latest`.
 2. **For later releases**, select the installed app and choose **⋮ → Update** under **Application Info** when an [update is available](https://apps.truenas.com/managing-apps/managing-installed-apps/#updating-apps). You can keep the same YAML. If no update appears, check that [Docker image update checks](https://www.truenas.com/docs/scale/apps/appsscreens/) are enabled in Apps settings.
-3. Wait for both services to become healthy. Check `/health` at your server address and sync a project from an existing device.
+3. To pull the image manually, open [Apps → Configuration → Manage Container Images → Pull Image](https://www.truenas.com/docs/scale/25.10/scaleuireference/apps/#pull-image). Enter `ghcr.io/webluke/trailboard-api` as the image name and `latest` as the tag. After the pull finishes, stop and start the installed Trailboard app.
+4. Wait for both services to become healthy. Visit `/health` at your server address and check the `version` field. TrueNAS can display `v1.0.0` for the custom app even after an API update. In a connected Trailboard workspace, reopen **Settings** to check the running server version, then sync a project.
 
 **Docker Compose from the shell** — Run in the original dataset for a shell-managed install. Set `file=server/compose-tunnel.local.yaml` if using the bundled tunnel. If you previously pinned the API, change its image to `ghcr.io/webluke/trailboard-api:latest` once to follow stable releases.
 

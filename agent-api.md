@@ -1,6 +1,6 @@
 # Trailboard API for AI agents
 
-Use HTTP and JSON to discover boards, read cards, add a card or move one as work progresses. This guide targets Trailboard server 1.1.1. No SDK, Python or app installation is required. [Operator setup and example prompts](https://trailboard.webluke.net/agent-api.html) · [All endpoints](https://trailboard.webluke.net/api.md) · [OpenAPI](https://trailboard.webluke.net/openapi.json)
+Use HTTP and JSON to discover boards, read cards, add a card or move one as work progresses. This guide targets Trailboard server 1.1.2. No SDK, Python or app installation is required. [Operator setup and example prompts](https://trailboard.webluke.net/agent-api.html) · [All endpoints](https://trailboard.webluke.net/api.md) · [OpenAPI](https://trailboard.webluke.net/openapi.json)
 
 ## Connection and permissions
 
