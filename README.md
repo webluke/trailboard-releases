@@ -4,7 +4,7 @@
 
 Plan a weekend trip, a launch, or your next project on a board that works offline. Open the app and try the **Outdoor club** example straight away. You only need a server if you want to sync or share a project.
 
-[Website](https://trailboard.webluke.net/) · [Downloads](https://trailboard.webluke.net/downloads.html) · [Setup guides](https://trailboard.webluke.net/guides.html) · [Support Trailboard on Ko-fi](https://ko-fi.com/webluke)
+[Website](https://trailboard.webluke.net/) · [Downloads](https://trailboard.webluke.net/downloads.html) · [Setup guides](https://trailboard.webluke.net/guides.html) · [Agent API](agent-api.md) · [Support Trailboard on Ko-fi](https://ko-fi.com/webluke)
 
 ## Download 1.1.0
 
@@ -112,6 +112,10 @@ Invites and device links have **8 characters**. You can type a code like `K7RM-9
 - **Lost the only admin device** — Follow the [console recovery steps](INSTALL-TrueNAS.md#link-devices-and-recover-access).
 
 Connected devices stay linked across restarts. **Return to local workspace** keeps your link. **Sign out this device** requires a new code to reconnect. If protected storage is unavailable, link another device before closing the app.
+
+## Connect an AI agent
+
+Give a local or cloud agent the [HTTP API reference](https://trailboard.webluke.net/agent-api.md) to create cards on existing boards. [Set up a token and copy a sample prompt](https://trailboard.webluke.net/agent-api.html). Use a dedicated non-admin account with access only to the projects you want to share. Members can read and edit every board in those projects.
 
 ## Verify a download
 
