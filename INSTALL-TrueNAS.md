@@ -3,12 +3,14 @@
 This guide is for an x86-64 TrueNAS SCALE system using Docker (24.10 or newer). The two services are the [Trailboard API image](https://github.com/users/webluke/packages/container/package/trailboard-api) and PostgreSQL 17. You can add a Cloudflare connector for remote access. The board runs in the desktop or mobile app. A 404 when visiting the API root in a browser is normal.
 
 - **New server** — [Install via YAML](#install-via-yaml) from the dashboard or use the [archive and shell method](#1-choose-the-storage-location).
-- **Updating a server** — [Pull an API update](#pull-an-api-update). Both install methods use `ghcr.io/webluke/trailboard-api:latest` for stable releases. To stay on the exact API tested for this release, use `ghcr.io/webluke/trailboard-api:1.1.2` instead.
+- **Existing server** — [Enable automatic pulls or pin a version](#pull-an-api-update). Keep your current dataset, credentials and ports.
 - **Adding someone** — An admin can [create an invite](#add-a-user-and-share-a-project) in Trailboard.
 
 ## Install via YAML
 
 Use this method for a **fresh TrueNAS SCALE 24.10+ installation** on x86-64 with an existing HTTPS proxy or tunnel on another machine. TrueNAS pulls the public [Trailboard API image](https://github.com/users/webluke/packages/container/package/trailboard-api) and PostgreSQL 17. No terminal, server archive, GitHub sign-in or tunnel token is required on the NAS.
+
+**Automatic API updates are on by default.** When TrueNAS starts or redeploys this app, Compose checks GitHub Container Registry for the latest stable API. An outage can prevent startup even with a cached image. To opt out before installing, use a numbered API tag such as `ghcr.io/webluke/trailboard-api:1.1.2` and change `pull_policy: always` to `pull_policy: missing`. [How to change an existing app](#pull-an-api-update)
 
 1. **Choose storage.** Select an Apps pool if prompted. Choose an empty, private location such as `/mnt/tank/apps/trailboard`. For separate snapshots, create a **Generic** dataset with POSIX permissions under **Datasets** first. Keep it off SMB and NFS shares.
 2. **Open [Apps → Discover Apps → ⋮ → Install via YAML](https://apps.truenas.com/managing-apps/installing-custom-apps/)** and name the app `trailboard`. Paste the complete YAML. Replace `/mnt/tank/apps/trailboard` with your location, keeping the final `/postgres`.
@@ -23,7 +25,7 @@ Use this method for a **fresh TrueNAS SCALE 24.10+ installation** on x86-64 with
 3. Visit `https://boards.example.com/health` using your hostname. Expect HTTP 200 with `status` set to `healthy` and `version` showing the running API release. Under **Apps → Installed → trailboard → Workloads**, open **api → View Logs** and find the latest **Trailboard first admin code**. Keep this 12-character code private. An API restart replaces an unused code.
 4. In Trailboard, open **Settings → Workspace account**, enter the base address `https://boards.example.com` and the code, then choose **Connect**. Choose your username and display name. Use **Server users** to invite others.
 
-**Backups and updates.** Keep the entire `postgres` folder together, including `pgdata`, `db-admin` and `db-app`. For a cold backup, stop the app in TrueNAS, snapshot the dataset, start the app and replicate the snapshot to separate storage. The YAML follows stable API releases. When TrueNAS detects an update, select **Apps → Installed → trailboard → ⋮ → Update**. Keep the storage path, network settings and PostgreSQL major version unchanged. [See the update steps](#pull-an-api-update).
+**Backups and updates.** Keep the entire `postgres` folder together, including `pgdata`, `db-admin` and `db-app`. For a cold backup, stop the app in TrueNAS, snapshot the dataset, start the app and replicate the snapshot to separate storage. Starting the app can install a newer API. Read the [update steps](#pull-an-api-update) before stopping it.
 
 **Coming from 1.0?** Sync each device first if possible and close Trailboard. Make the backup above, switch your existing API to `ghcr.io/webluke/trailboard-api:latest` once, then update each app in place. Keep the current PostgreSQL volume and credentials. The first start converts card labels automatically. See the [upgrade guide](https://trailboard.webluke.net/updates.html) before rolling back.
 
@@ -224,14 +226,33 @@ docker exec "$test_db" createdb -U postgres -O trailboard -T template0 restore_t
 
 **Moving from 1.0 to 1.1.2** requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1.2 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.
 
-Read the [release notes](https://github.com/webluke/trailboard-releases/releases) and take the backup above first. Both install methods use `ghcr.io/webluke/trailboard-api:latest` for stable releases. Publishing a new image leaves your running server unchanged until you apply the update. Leave PostgreSQL on `postgres:17-alpine`.
+Read the [release notes](https://github.com/webluke/trailboard-releases/releases) and take the backup above first. The `latest` tag follows stable API releases. Publishing a new image leaves an already running container alone. Leave PostgreSQL on `postgres:17-alpine`.
 
-**TrueNAS dashboard**
+**TrueNAS dashboard · automatic pulls**
 
-1. **Switch once if you have a version number.** Under **Apps → Installed → trailboard → Edit**, find `services.api.image`. Change only that line to `image: ghcr.io/webluke/trailboard-api:latest` and save. Keep your existing data path, passwords and ports. Skip this step if you already use `latest`.
-2. **For later releases**, select the installed app and choose **⋮ → Update** under **Application Info** when an [update is available](https://apps.truenas.com/managing-apps/managing-installed-apps/#updating-apps). You can keep the same YAML. If no update appears, check that [Docker image update checks](https://www.truenas.com/docs/scale/apps/appsscreens/) are enabled in Apps settings.
-3. To pull the image manually, open [Apps → Configuration → Manage Container Images → Pull Image](https://www.truenas.com/docs/scale/25.10/scaleuireference/apps/#pull-image). Enter `ghcr.io/webluke/trailboard-api` as the image name and `latest` as the tag. After the pull finishes, stop and start the installed Trailboard app.
-4. Wait for both services to become healthy. Visit `/health` at your server address and check the `version` field. TrueNAS can display `v1.0.0` for the custom app even after an API update. In a connected Trailboard workspace, reopen **Settings** to check the running server version, then sync a project.
+The [current YAML](https://trailboard.webluke.net/trailboard.yaml) sets this up for new installs. For an existing installation, open **Apps → Installed → trailboard → Edit**. Under `services` → `api`, set the following two lines, aligned with `restart`. Keep all other lines, especially the database settings, storage paths and ports. Saving can redeploy the app immediately.
+
+```yaml
+    image: ghcr.io/webluke/trailboard-api:latest
+    pull_policy: always
+```
+
+**To check now**, select the circular **Restart** button beside Trailboard under **Apps → Installed**, even if the row says **Up to date**. [TrueNAS redeploys the app](https://github.com/truenas/webui/blob/TS-25.10.2.1/src/app/pages/apps/services/applications.service.ts#L112-L114), which checks the registry and briefly interrupts sync. You can also choose **Stop**, wait for **Stopped**, then choose **Start**. If saving your edit already redeployed the app, check the version first.
+
+A Docker restart after a crash or `docker compose restart` reuses the same container. Use the TrueNAS app controls for a fresh pull. There is no background update while the app is running.
+
+**Registry outage or manual updates.** With `always`, an unreachable registry can prevent the app from starting even when Docker has the image. To opt out, pin the release you intend to run and set `pull_policy` to `missing`. For example, to keep API 1.1.2, use the following two lines.
+
+```yaml
+    image: ghcr.io/webluke/trailboard-api:1.1.2
+    pull_policy: missing
+```
+
+For an offline start, the numbered API image and PostgreSQL image must already be cached. Use both settings because [Compose can still pull `latest` with `missing`](https://github.com/compose-spec/compose-spec/blob/main/05-services.md#pull_policy). Change the tag to install a newer release. Avoid downgrading a database that has been migrated by a newer API.
+
+**Verify the running release.** Wait for both services to become healthy, open `/health` at your server address and read `version`, or reopen **Settings → Server version** in a connected Trailboard workspace. TrueNAS can show `vcustom` and `v1.0.0` because it uses [fixed custom app metadata](https://github.com/truenas/apps_validation/blob/master/catalog_reader/custom_app.py#L4-L5). Its **Application Info** fields cannot read `/health`. A successful empty health response is expected from servers through 1.1.1.
+
+**Manual pull.** You can also use [Apps → Configuration → Manage Container Images → Pull Image](https://www.truenas.com/docs/scale/25.10/scaleuireference/apps/#pull-image). Enter `ghcr.io/webluke/trailboard-api` and the tag specified in your YAML, then stop and start the app. To use the cached image when the registry is unavailable, use the numbered tag and `missing` policy above.
 
 **Docker Compose from the shell** — Run in the original dataset for a shell-managed install. Set `file=server/compose-tunnel.local.yaml` if using the bundled tunnel. If you previously pinned the API, change its image to `ghcr.io/webluke/trailboard-api:latest` once to follow stable releases.
 

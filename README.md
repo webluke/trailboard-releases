@@ -59,7 +59,7 @@ An update waits for you to choose **Review** and approve the download. You can d
 
 **Mobile** — For a direct Android install, download the new signed APK and open it over the previous release. Keep your app data. Development installs on iPhone require a new signed build. Store-managed updates will be available when Trailboard ships through [Google Play](https://support.google.com/googleplay/answer/113412?hl=en) or the [App Store](https://support.apple.com/en-us/102629).
 
-**Server** — The TrueNAS YAML and Docker Compose archive use `ghcr.io/webluke/trailboard-api:latest` for stable API releases. Switch a numbered API tag to `latest` once, then [apply updates](INSTALL-TrueNAS.md#pull-an-api-update) when you’re ready. No registry login or further YAML edits are needed. To pin this release, use `ghcr.io/webluke/trailboard-api:1.1.2`.
+**Server** — The [TrueNAS YAML](trailboard.yaml) uses `ghcr.io/webluke/trailboard-api:latest` with `pull_policy: always`. TrueNAS checks for a stable API when you start or redeploy the app. An outage at the registry can prevent startup. To opt out, use `ghcr.io/webluke/trailboard-api:1.1.2` with `pull_policy: missing`. [Update an existing app or use Docker Compose](INSTALL-TrueNAS.md#pull-an-api-update)
 
 After an update, open **Settings** in a linked workspace and check **Server version**. If TrueNAS shows `vcustom` or `v1.0.0`, open `/health` on your server to verify the running API. [What the version and health results mean](https://trailboard.webluke.net/updates.html#check-which-server-is-running)
 
@@ -69,7 +69,7 @@ After an update, open **Settings** in a linked workspace and check **Server vers
 
 The public website at `trailboard.webluke.net` hosts downloads and guides. For sync, enter the separate address of your own Trailboard API.
 
-**TrueNAS SCALE** — [Install via YAML](INSTALL-TrueNAS.md#install-via-yaml) with the [standalone configuration](trailboard.yaml). Set the dataset path in TrueNAS, then point your proxy at port 5188. No shell, archive or GitHub login is required. The [offline archive guide](https://github.com/webluke/trailboard-releases/releases/download/v1.1.2/INSTALL-TrueNAS.md) covers the separate file-based method.
+**TrueNAS SCALE** — [Install via YAML](INSTALL-TrueNAS.md#install-via-yaml) with the [standalone configuration](trailboard.yaml). Set the dataset path in TrueNAS, [choose your API update policy](INSTALL-TrueNAS.md#pull-an-api-update), then point your proxy at port 5188. No shell, archive or GitHub login is required. The [offline archive guide](https://github.com/webluke/trailboard-releases/releases/download/v1.1.2/INSTALL-TrueNAS.md) covers the separate file-based method.
 
 For a **fresh Linux x64 Docker Compose installation**, place the server archive and [SHA256SUMS](https://github.com/webluke/trailboard-releases/releases/download/v1.1.2/SHA256SUMS) in an empty, private directory. Run these commands there in Bash with Docker Compose v2, OpenSSL and curl installed. The archive contains the setup scripts and Compose files. Docker downloads the compiled Trailboard API and PostgreSQL images on first startup.
 
