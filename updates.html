@@ -62,7 +62,7 @@
   <aside class="toc">
     <nav aria-label="On this page">
       <p class="eyebrow">On this page</p>
-      <a href="#upgrade-to-trailboard-11">Upgrade to Trailboard 1.1</a>
+      <a href="#upgrade-to-trailboard-111">Upgrade to Trailboard 1.1.1</a>
       <a href="#update-a-desktop-app">Update a desktop app</a>
       <a href="#update-a-phone-or-tablet">Update a phone or tablet</a>
       <a href="#before-changing-the-server">Before changing the server</a>
@@ -74,7 +74,7 @@
       <p class="eyebrow">Quick links</p>
       <a href="downloads.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Trailboard</a>
-      <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.1.0/INSTALL-TrueNAS.md"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.1.1/INSTALL-TrueNAS.md"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M5 3h9l5 5v13H5zm9 0v5h5M9 12h6m-6 4h5"/></svg>Offline TrueNAS guide</a>
       <a href="https://github.com/webluke/trailboard-releases/issues"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.2.8-.6v-2.1c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
@@ -86,16 +86,17 @@
       <strong>Updating the API?</strong>
       <p><a href="#before-changing-the-server">Back up your database</a>, then <a href="#pull-an-api-update">pull and apply the new API image</a>.</p>
     </div>
-    <h2 id="upgrade-to-trailboard-11">Upgrade to Trailboard 1.1</h2>
-<p><strong>Working only on this device?</strong> Install the new app over your existing copy and open your boards. The first launch converts old card labels into project labels. Your notes, checklists and board order stay in place.</p>
-<p><strong>Using sync or sharing?</strong> The 1.1 apps and server go together. Plan a brief pause in shared editing.</p>
+    <h2 id="upgrade-to-trailboard-111">Upgrade to Trailboard 1.1.1</h2>
+<p><strong>Working only on this device?</strong> Install the new app over your existing copy and open your boards.</p>
+<p><strong>Using sync or sharing?</strong> Update the server first. Existing 1.1.0 apps can keep syncing with the 1.1.1 server while you update your other devices. If your server uses the <code>latest</code> tag, keep the current YAML. You still need to pull and apply the update.</p>
 <ol>
 <li>While the old server is still running, save edits and sync each 1.0 device if you can. Confirm <strong>Synced</strong> and close the apps.</li>
 <li><a href="#before-changing-the-server">Back up the server</a>. Keep your existing data paths, PostgreSQL version and credentials.</li>
 <li><a href="#pull-an-api-update">Update the API</a>. If your TrueNAS YAML uses a numbered API image, switch it once to <code>image: ghcr.io/webluke/trailboard-api:latest</code>. Future stable updates use the same line.</li>
 <li>Check that your server’s <code>/health</code> address returns HTTP 200. <a href="downloads.html">Install the matching apps</a> in place and sync. Open a shared board and check a labeled card on both devices.</li>
 </ol>
-<p><strong>Already updated one side?</strong> Keep your app data and leave the device linked. You can still work offline. Update the other side, then tap the sync status. The two versions pause sync so an older device cannot erase new labels or colors. For a rollback, restore the matching pre-upgrade database backup and app data together. Reverting just the image cannot undo a database migration.</p>
+<p><strong>Already installed the new app?</strong> Keep your app data and leave the device linked. Edits stay local until the server is updated. After the update, choose <strong>Sync now</strong>. If you use an agent, it can now <a href="agent-api.html">read and move cards</a> through <code>/api/sync</code> without a query string.</p>
+<p><strong>Coming from 1.0?</strong> Update all linked apps before resuming shared work. First launch converts old card labels into project labels. For a rollback, restore the matching pre-upgrade database backup and app data together. Reverting just the image cannot undo a database migration.</p>
 <h2 id="update-a-desktop-app">Update a desktop app</h2>
 <p><strong>Settings → Updates</strong> shows your version and the last successful check. Choose <strong>Check now</strong> or leave <strong>Check daily on GitHub</strong> on. The app checks every 24 hours while it’s running. GitHub receives a network request including your IP address. Your boards, server address and account details stay out of the request.</p>
 <p><img alt="Desktop software updates with the daily check enabled" class="screen" height="800" loading="lazy" src="images/updates.png" width="1200"/></p>
@@ -128,7 +129,8 @@ docker exec "$db" pg_dump -U postgres -d trailboard -Fc &gt; "$dump" &amp;&amp;
   docker exec "$test_db" psql -U postgres -d restore_test -c 'SELECT count(*) FROM "Users"'
 </code></pre>
 <h3 id="pull-an-api-update">Pull an API update</h3>
-<p><strong>Moving from 1.0 to 1.1</strong> requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.</p>
+<p><strong>Updating from 1.1.0?</strong> Pull the 1.1.1 API first. Your current 1.1.0 apps can still sync with it. Then update the apps in place. A 1.1.1 app keeps edits locally while connected to an older server. After the server update, select <strong>Sync now</strong>. Server 1.1.1 needs no new database, paths or YAML settings.</p>
+<p><strong>Moving from 1.0 to 1.1.1</strong> requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1.1 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.</p>
 <p>Read the <a href="https://github.com/webluke/trailboard-releases/releases" rel="noreferrer">release notes</a> and take the backup above first. Both install methods use <code>ghcr.io/webluke/trailboard-api:latest</code> for stable releases. Publishing a new image leaves your running server unchanged until you apply the update. Leave PostgreSQL on <code>postgres:17-alpine</code>.</p>
 <p><strong>TrueNAS dashboard</strong></p>
 <ol>

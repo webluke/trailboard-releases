@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#183c32">
+  <title>API reference · Trailboard guides</title>
+  <meta name="description" content="Find every endpoint, request field and response for accounts, sharing and board sync.">
+  <link rel="canonical" href="https://trailboard.webluke.net/api.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trailboard">
+  <meta property="og:title" content="API reference · Trailboard guides">
+  <meta property="og:description" content="Find every endpoint, request field and response for accounts, sharing and board sync.">
+  <meta property="og:url" content="https://trailboard.webluke.net/api.html">
+  <meta property="og:image" content="https://trailboard.webluke.net/images/columns.png">
+  <meta property="og:image:alt" content="Alpine weekend board in Trailboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/app-icon.png">
+  <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const saved = localStorage.getItem("trailboard-color");
+      document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="api">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wrap topbar">
+    <a class="brand" href="./" aria-label="Trailboard home"><svg viewBox="0 0 24 24" width="39" height="39" aria-hidden="true"><path fill="currentColor" d="M0 20 8.7 3.1 14.6 14.1 17.5 9 24 20H19.6L17.4 16.2 14.5 21 8.7 10.2 4 20Z"/><circle fill="#f89e54" cx="17" cy="5.5" r="2.9"/></svg>Trailboard</a>
+    <nav aria-label="Main">
+      <a href="./">Overview</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="guides.html" aria-current="location">Guides</a>
+    </nav>
+    <div class="extras">
+      <a class="support" href="https://ko-fi.com/webluke" aria-label="Support on Ko-fi"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21C8 17.4 2 13.5 2 8.3 2 2.2 9 1.6 12 6c3-4.4 10-3.8 10 2.3 0 5.2-6 9.1-10 12.7Z"/></svg><span>Support on Ko-fi</span></a>
+      <a href="https://github.com/webluke/trailboard-releases" aria-label="Trailboard releases on GitHub" title="Releases on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.2.8-.6v-2.1c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
+</svg></a>
+      <button type="button" id="theme" hidden aria-label="Switch to dark theme"><span class="light-only"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 14a9.25 9.25 0 1 1-11-11 7.8 7.8 0 0 0 11 11Z"/></svg></span><span class="dark-only"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap reading">
+  <div class="article-head">
+    <a class="backlink" href="guides.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 12H4m6-6-6 6 6 6"/></svg> All guides</a>
+    <h1>API reference</h1>
+    <p>Find every endpoint, request field and response for accounts, sharing and board sync.</p>
+  </div>
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <a href="#requests-and-permissions">Requests and permissions</a>
+      <a href="#health-and-device-access">Health and device access</a>
+      <a href="#server-accounts">Server accounts</a>
+      <a href="#projects-and-sharing">Projects and sharing</a>
+      <a href="#read-the-workspace">Read the workspace</a>
+      <a href="#write-changes">Write changes</a>
+      <a href="#timestamps-and-conflicts">Timestamps and conflicts</a>
+      <a href="#colors-icons-and-limits">Colors, icons and limits</a>
+      <a href="#http-errors-and-versions">HTTP errors and versions</a>
+    </nav>
+    <div class="related">
+      <p class="eyebrow">Quick links</p>
+      <a href="downloads.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Trailboard</a>
+      <a href="agent-api.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2c3 2 5.5 3 8 3v7c0 5-4.5 8.2-8 10-3.5-1.8-8-5-8-10V5c2.5 0 5-1 8-3Zm-4 10 3 3 5-6"/></svg>Set up an agent</a>
+      <a href="openapi.json"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 3h9l5 5v13H5zm9 0v5h5M9 12h6m-6 4h5"/></svg>OpenAPI JSON</a>
+      <a href="https://github.com/webluke/trailboard-releases/issues"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.2.8-.6v-2.1c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
+</svg>Report an issue</a>
+    </div>
+  </aside>
+  <article class="prose" aria-label="API reference instructions">
+    <div class="notice">
+      <strong>Trailboard server 1.1.1</strong>
+      <p>Looking for boards or cards? <a href="#read-the-workspace">Read the workspace</a> in one request, then <a href="#write-changes">send only the rows you change</a>. For copyable prompts and secure pairing, use the <a href="agent-api.html">agent guide</a>.</p>
+      <div class="actions">
+        <a class="button primary" href="openapi.json" download><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>OpenAPI JSON</a>
+        <a class="button secondary" href="api.md" download><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 3h9l5 5v13H5zm9 0v5h5M9 12h6m-6 4h5"/></svg>Download Markdown</a>
+      </div>
+    </div>
+    <h2 id="requests-and-permissions">Requests and permissions</h2>
+<p>Use your own server’s HTTPS origin, for example <code>https://boards.example.com</code>. Replace the placeholder server in the <a href="openapi.json">OpenAPI document</a> before entering a token. The public documentation site hosts no user accounts or boards. Only send credentials to the configured origin. Disable automatic redirects on authenticated requests.</p>
+<p>All operations except the health check and code redemption require the following header. Store the returned device key in protected storage. Keep codes, tokens, account responses and workspace data out of logs.</p>
+<pre tabindex="0"><code class="language-http">Authorization: Bearer &lt;device-key&gt;
+</code></pre>
+<p>Use <code>Content-Type: application/json</code> for JSON bodies. Field names are case-sensitive. Omit unknown fields. Duplicate keys and quoted numbers are invalid. Substitute UUIDs for parameters in braces. Success bodies are JSON unless marked empty. There are no passwords, public sign-ups or special agent permissions.</p>
+<ul>
+<li><strong>Account</strong> access covers your own profile, devices and projects. Each account can create projects.</li>
+<li><strong>Member</strong> access includes reading and editing every board, column, card and project label in that project. An owner also manages the project itself and its membership.</li>
+<li><strong>Server admin</strong> access covers accounts and access codes. It grants no automatic access to other people’s projects. Use a non-admin account for an agent. A device key has all of that account’s rights.</li>
+</ul>
+<h2 id="health-and-device-access">Health and device access</h2>
+<div aria-label="Health and device access · Operation reference" class="table-wrap" role="region" tabindex="0"><table class="api-table">
+<thead>
+<tr>
+<th scope="col">Operation</th>
+<th scope="col">Input and access</th>
+<th scope="col">Success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Operation"><code>GET /health</code></td>
+<td data-column="Input and access">Public. Checks PostgreSQL connectivity.</td>
+<td data-column="Success">200 empty, or 503 when unavailable.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>POST /api/auth/redeem</code></td>
+<td data-column="Input and access">Public. Send <code>{"code":"&lt;single-use-code&gt;"}</code> once.</td>
+<td data-column="Success">200 <code>DeviceAccess</code>. The device key is returned only here.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>GET /api/auth/me</code></td>
+<td data-column="Input and access">Linked device. No body.</td>
+<td data-column="Success">200 <code>AccountProfile</code>. Use <code>stamp.id</code> for new cards.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>PUT /api/auth/me</code></td>
+<td data-column="Input and access">Both <code>username</code> and <code>displayName</code> are required.</td>
+<td data-column="Success">200 updated <code>AccountProfile</code>. A taken username returns 409.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>POST /api/auth/device-code</code></td>
+<td data-column="Input and access">No body. Request a link for another device on the same account. Replaces older personal link codes.</td>
+<td data-column="Success">200 <code>AccessCode</code> valid for 10 minutes.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>DELETE /api/auth/device</code></td>
+<td data-column="Input and access">No body. Revoke the key used for this request.</td>
+<td data-column="Success">204 empty. Discard the local key. This does not erase local files.</td>
+</tr>
+</tbody>
+</table></div>
+<p>On a fresh deployment, the first admin’s 12-character setup code appears in the API startup logs. It has no time limit and rotates on restart until claimed. Admin invitations and resets use eight characters and expire in 30 minutes. Personal device links use eight characters. Codes are single-use. Hyphens, whitespace and letter case are ignored. Send at most 64 characters before normalization. Invalid, expired and used codes return 400. All new sign-ins share a budget of 30 attempts, replenished by one every 10 seconds. Stop on 429 and wait.</p>
+<ul>
+<li><code>DeviceAccess</code> contains <code>deviceKey</code>, <code>profile</code> (an <code>AccountProfile</code>) and <code>firstSetup</code> (boolean). Use the complete key, including its prefix. It survives restarts and has no scheduled expiry.</li>
+<li><code>AccountProfile</code> contains <code>stamp</code>, <code>username</code>, <code>displayName</code> and <code>canManageAccounts</code> (boolean). A username is 1–40 ASCII letters, digits, dots, underscores or hyphens and is stored in lowercase. A display name is 1–80 characters after trimming.</li>
+<li><code>AccessCode</code> contains <code>userId</code>, <code>username</code>, <code>displayName</code>, <code>code</code> and <code>expiresAtUtc</code>. Save the device key after redemption and discard the code.</li>
+</ul>
+<h2 id="server-accounts">Server accounts</h2>
+<p>Only an administrator can use these four operations. The path parameter <code>id</code> identifies the target account.</p>
+<div aria-label="Server accounts · Operation reference" class="table-wrap" role="region" tabindex="0"><table class="api-table">
+<thead>
+<tr>
+<th scope="col">Operation</th>
+<th scope="col">Request</th>
+<th scope="col">Success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Operation"><code>GET /api/auth/users</code></td>
+<td data-column="Request">No body.</td>
+<td data-column="Success">200 <code>ServerUser[]</code> including pending accounts.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>POST /api/auth/users</code></td>
+<td data-column="Request">Supply <code>username</code>, <code>displayName</code> or both. The server derives a missing value.</td>
+<td data-column="Success">201 <code>AccessCode</code> for a new non-admin account. Share projects separately.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>POST /api/auth/users/{id}/invite</code></td>
+<td data-column="Request">Send <code>{"resetAccess":false}</code> for someone without linked devices. For an active account, obtain explicit approval and send <code>{"resetAccess":true}</code>.</td>
+<td data-column="Success">200 replacement <code>AccessCode</code>. Revokes all existing codes and devices for that account.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>PUT /api/auth/users/{id}/admin</code></td>
+<td data-column="Request">Send <code>{"isAdmin":true}</code> to grant or <code>{"isAdmin":false}</code> to remove server administration.</td>
+<td data-column="Success">204 empty. Project roles stay the same.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ServerUser</code> contains <code>id</code>, <code>username</code>, <code>displayName</code>, <code>isAdmin</code>, <code>hasDevices</code> and nullable <code>inviteExpiresAtUtc</code>. An admin cannot reset their own access or change their own admin flag with these routes. If the account’s current <code>hasDevices</code> differs from <code>resetAccess</code>, the server returns 409. Refresh the list and review the action before retrying. An invite response cannot be retrieved later.</p>
+<h2 id="projects-and-sharing">Projects and sharing</h2>
+<div aria-label="Projects and sharing · Operation reference" class="table-wrap" role="region" tabindex="0"><table class="api-table">
+<thead>
+<tr>
+<th scope="col">Operation</th>
+<th scope="col">Request and access</th>
+<th scope="col">Success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Operation"><code>GET /api/projects</code></td>
+<td data-column="Request and access">Signed in. No body.</td>
+<td data-column="Success">200 array of live projects you own or have joined.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>GET /api/projects/{projectId}/members</code></td>
+<td data-column="Request and access">Owner or member. No body.</td>
+<td data-column="Success">200 array of memberships. Resolve names using the sync snapshot’s <code>users</code>.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>GET /api/projects/{projectId}/member-candidates</code></td>
+<td data-column="Request and access">Owner. Add the required URL-encoded query, for example <code>?query=alex</code>.</td>
+<td data-column="Success">200 array of up to eight non-members with <code>id</code>, <code>username</code> and <code>displayName</code>.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>POST /api/projects/{projectId}/members</code></td>
+<td data-column="Request and access">Owner. Send <code>id</code> (new membership UUID), <code>username</code> and optionally <code>expectedUserId</code> (candidate account UUID).</td>
+<td data-column="Success">201 membership with the role <code>Member</code>. Use the returned membership ID when re-adding a former member.</td>
+</tr>
+<tr>
+<td data-column="Operation"><code>DELETE /api/projects/{projectId}/members/{userId}</code></td>
+<td data-column="Request and access">Owner. Use the account UUID for <code>userId</code>. The owner cannot be removed.</td>
+<td data-column="Success">204 empty. The former member loses server access to this project.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The candidate query accepts 1–80 characters after trimming. A single character matches an exact username. Longer queries also match username prefixes and display-name substrings. Use <code>expectedUserId</code> to guard against a username changing between lookup and sharing. A mismatch or duplicate membership returns 409. Missing or inaccessible projects can return 404.</p>
+<p>A membership contains <code>stamp</code>, <code>projectId</code>, <code>userId</code> and <code>role</code> (string <code>Owner</code> or <code>Member</code>). Removing someone does not erase offline copies or data already shared elsewhere.</p>
+<h2 id="read-the-workspace">Read the workspace</h2>
+<div aria-label="Read the workspace · Operation reference" class="table-wrap" role="region" tabindex="0"><table class="api-table">
+<thead>
+<tr>
+<th scope="col">Operation</th>
+<th scope="col">Request</th>
+<th scope="col">Success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Operation"><code>GET /api/sync</code></td>
+<td data-column="Request">Signed in. No body or query parameters.</td>
+<td data-column="Success">200 <code>SyncResponse</code>, the full authorized snapshot.</td>
+</tr>
+</tbody>
+</table></div>
+<p>One request returns all accessible boards and cards, including their styles and labels. Filter locally. A project that has only been saved on one device is absent until copied to the server and synced.</p>
+<div aria-label="Read the workspace · Collection reference" class="table-wrap" role="region" tabindex="0"><table class="api-table">
+<thead>
+<tr>
+<th scope="col">Collection</th>
+<th scope="col">How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Collection"><code>projects</code></td>
+<td data-column="How to use it">Select by <code>stamp.id</code> or by an unambiguous project name.</td>
+</tr>
+<tr>
+<td data-column="Collection"><code>boards</code></td>
+<td data-column="How to use it">Match <code>projectId</code> to the selected project’s <code>stamp.id</code>.</td>
+</tr>
+<tr>
+<td data-column="Collection"><code>columns</code></td>
+<td data-column="How to use it">Match <code>boardId</code> to the board’s <code>stamp.id</code>. A card counts toward progress as done when its column’s <code>countsAsDone</code> is true.</td>
+</tr>
+<tr>
+<td data-column="Collection"><code>items</code></td>
+<td data-column="How to use it">These are cards. Match <code>boardId</code> and <code>columnId</code>. Read <code>title</code> and <code>contentMarkdown</code>. Card IDs are <code>stamp.id</code>.</td>
+</tr>
+<tr>
+<td data-column="Collection"><code>labels</code></td>
+<td data-column="How to use it">Resolve each card’s <code>labelIds</code> to labels in the same project using <code>stamp.id</code>.</td>
+</tr>
+<tr>
+<td data-column="Collection"><code>users</code></td>
+<td data-column="How to use it">Public profiles contain <code>stamp</code>, <code>username</code> and <code>displayName</code>. Match <code>stamp.id</code> to <code>createdByUserId</code> or a membership’s <code>userId</code>.</td>
+</tr>
+<tr>
+<td data-column="Collection"><code>members</code></td>
+<td data-column="How to use it">Resolve the project’s owner and other members.</td>
+</tr>
+<tr>
+<td data-column="Collection"><code>revokedProjectIds</code></td>
+<td data-column="How to use it">Stop using cached data for these projects. Access has been withdrawn.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For current views, skip soft-deleted rows and their descendants. Order boards, columns and cards within each parent by <code>sortOrder</code>. A deleted column can point to the destination for late edits. The snapshot can include deleted parents without their descendants.</p>
+<h2 id="write-changes">Write changes</h2>
+<div aria-label="Write changes · Operation reference" class="table-wrap" role="region" tabindex="0"><table class="api-table">
+<thead>
+<tr>
+<th scope="col">Operation</th>
+<th scope="col">Request</th>
+<th scope="col">Success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Operation"><code>POST /api/sync</code></td>
+<td data-column="Request">Signed in. Send one <code>SyncRequest</code> containing changed rows only.</td>
+<td data-column="Success">204 empty. Pull again to verify the result.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The request uses five arrays. Include <code>projects</code>, <code>boards</code> and <code>items</code> even when empty. <code>columns</code> and <code>labels</code> default to empty arrays. Send at most 1,000 changes in total, with no duplicate row IDs within a collection. Server validation is transactional. Send full rows for the fields you edit. Do not send the snapshot back. Its projects have a different shape, and it includes read-only collections.</p>
+<pre tabindex="0"><code class="language-json">{
+  "projects": [],
+  "boards": [],
+  "columns": [],
+  "labels": [],
+  "items": []
+}
+</code></pre>
+<p>The empty request makes no changes. To create or move a card, put one item in <code>items</code>. See the <a href="agent-api.html#create-one-card">worked card examples</a>.</p>
+<div aria-label="Write changes · Array reference" class="table-wrap" role="region" tabindex="0"><table class="api-table">
+<thead>
+<tr>
+<th scope="col">Array</th>
+<th scope="col">Fields for each change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Array"><code>projects</code></td>
+<td data-column="Fields for each change">Wrap the project in <code>{"project":{…},"ownerMembershipId":"&lt;uuid&gt;"}</code>. The project contains <code>stamp</code>, <code>name</code>, <code>description</code> and optional <code>style</code>. For a new project, generate a separate owner membership ID. For an edit, supply the existing owner membership’s <code>stamp.id</code>.</td>
+</tr>
+<tr>
+<td data-column="Array"><code>boards</code></td>
+<td data-column="Fields for each change"><code>stamp</code>, <code>projectId</code>, <code>name</code>, <code>sortOrder</code>, optional <code>style</code>. Include at least one active column for a new board in the same request.</td>
+</tr>
+<tr>
+<td data-column="Array"><code>columns</code></td>
+<td data-column="Fields for each change"><code>stamp</code>, <code>boardId</code>, <code>name</code>, <code>sortOrder</code>, <code>countsAsDone</code> (boolean), <code>moveToColumnId</code> (null while active), optional <code>style</code>.</td>
+</tr>
+<tr>
+<td data-column="Array"><code>labels</code></td>
+<td data-column="Fields for each change"><code>stamp</code>, <code>projectId</code>, <code>name</code>, <code>style</code>. Use <code>{}</code> for the default style. Labels are shared by all boards in the project.</td>
+</tr>
+<tr>
+<td data-column="Array"><code>items</code></td>
+<td data-column="Fields for each change"><code>stamp</code>, <code>boardId</code>, <code>columnId</code>, <code>createdByUserId</code>, <code>title</code>, <code>contentMarkdown</code>, <code>sortOrder</code>, optional <code>labelIds</code> and <code>style</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the authenticated account’s ID for a <strong>new</strong> card. When moving another person’s card, preserve its creator and board. Change the destination column, position and update time on a fresh copy. A card cannot move across boards. Boards and labels stay in their original projects, and columns stay on their original board.</p>
+<h2 id="timestamps-and-conflicts">Timestamps and conflicts</h2>
+<p>Every synced row has a <code>stamp</code>. Generate a new, nonzero UUID for <code>id</code>. For a new row set <code>createdAtUtc</code> and <code>updatedAtUtc</code> to the same UTC time and <code>deletedAtUtc</code> to null. Use millisecond precision, for example <code>2026-01-02T10:00:00.123Z</code>. Creation must be on or after the Unix epoch and no later than the update time. The server rejects times over five minutes ahead.</p>
+<p>Keep the original ID and creation time for updates. A strictly newer <code>updatedAtUtc</code> wins per row. Ties and older changes can be ignored even when the request returns 204. There is no exclusive card lock. Pull before writing, stop on unexpected changes, and verify your result by ID afterward. If a request times out, pull before reusing its original IDs and timestamps. Avoid generating new IDs just to retry.</p>
+<p>To soft-delete a row, set <code>deletedAtUtc</code> equal to the new <code>updatedAtUtc</code>. Deleted rows cannot be restored through sync. For a deleted column, set <code>moveToColumnId</code> to another live column on the same board. Leave at least one active column. The server also routes late card edits to the surviving destination. Removing a label drops it from card selections on the next pull.</p>
+<h2 id="colors-icons-and-limits">Colors, icons and limits</h2>
+<p>A style is an object such as <code>{"color":"#28694F","icon":"Tool"}</code>. Colors use six hexadecimal RGB digits after <code>#</code>. The icon is a single supported emoji (up to 48 UTF-16 code units) or a case-sensitive symbol from this list.</p>
+<pre tabindex="0"><code class="language-text">Folder Board Checklist Tag Star Flag Trail Compass Pin Leaf
+Sun Moon Calendar Clock Target Bolt Lightbulb Heart Home Briefcase
+Members Coffee Gift Cart Code Device Tool Edit Palette Done
+</code></pre>
+<p>A null or missing property inside a supplied style uses its default. To keep the entire appearance on an edit, omit <code>style</code>. Send <code>{}</code> to reset both properties. Label rows require a style. On a card, omit <code>labelIds</code> to preserve existing selections or send <code>[]</code> to remove them. Use up to 32 distinct label IDs from that project. Device themes, accent colors and scenery are local.</p>
+<ul>
+<li>Project, board and column names allow 1–100 UTF-16 code units. Project descriptions allow 2,000.</li>
+<li>Card titles allow 1–200. Notes allow 64,000. Use <code>""</code> for an empty description or notes. Keep checklists in <code>contentMarkdown</code>. Names and titles must contain non-whitespace text. Null characters are invalid.</li>
+<li>Label names allow 1–32. Trim whitespace and leading <code>#</code> characters, normalize to NFC and avoid commas, control characters and line separators. Active names are unique within a project ignoring case.</li>
+<li><code>sortOrder</code> is an integer from 0 through 2,147,483,646. Append after the greatest current position in the chosen column, or start at zero.</li>
+</ul>
+<h2 id="http-errors-and-versions">HTTP errors and versions</h2>
+<p>Check the status before reading the body. An error can have an empty body or a problem-details object with <code>status</code>, <code>title</code>, <code>detail</code> or per-field <code>errors</code>. Avoid logging raw responses.</p>
+<div aria-label="HTTP errors and versions · Status reference" class="table-wrap" role="region" tabindex="0"><table class="api-table">
+<thead>
+<tr>
+<th scope="col">Status</th>
+<th scope="col">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Status">400</td>
+<td data-column="What to do">Correct input, code, IDs, timestamps or column relationships.</td>
+</tr>
+<tr>
+<td data-column="Status">401</td>
+<td data-column="What to do">Check the server and credential. A revoked device needs a new link.</td>
+</tr>
+<tr>
+<td data-column="Status">403</td>
+<td data-column="What to do">Check the project role, membership or admin requirement.</td>
+</tr>
+<tr>
+<td data-column="Status">404</td>
+<td data-column="What to do">Confirm the path, account and project access.</td>
+</tr>
+<tr>
+<td data-column="Status">409</td>
+<td data-column="What to do">Re-read state before retrying. Check duplicate names, membership changes and conflicting writes. A conflict on a plain sync GET can mean an older server.</td>
+</tr>
+<tr>
+<td data-column="Status">415</td>
+<td data-column="What to do">Send JSON with the correct content type.</td>
+</tr>
+<tr>
+<td data-column="Status">429</td>
+<td data-column="What to do">Wait before trying another code. Linked devices can still sync.</td>
+</tr>
+<tr>
+<td data-column="Status">503</td>
+<td data-column="What to do">Check the API and database health before retrying.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Update the server first.</strong> The 1.1.1 server always uses the schema with colors, icons and labels. It accepts existing 1.1.0 apps. New apps keep local edits while waiting for an older server to be updated. <a href="updates.html">Update instructions</a></p>
+<p>The public <a href="openapi.json">OpenAPI file</a> describes all production operations. Development builds additionally serve their generated schema at <code>/openapi/v1.json</code>. Production servers leave that development route disabled.</p>
+
+    <nav class="next-guide" aria-label="Continue reading">
+      <a href="guides.html"><span><small>More help</small>All setup guides</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap footer-main">
+    <div><a class="brand" href="./" aria-label="Trailboard home"><svg viewBox="0 0 24 24" width="39" height="39" aria-hidden="true"><path fill="currentColor" d="M0 20 8.7 3.1 14.6 14.1 17.5 9 24 20H19.6L17.4 16.2 14.5 21 8.7 10.2 4 20Z"/><circle fill="#f89e54" cx="17" cy="5.5" r="2.9"/></svg>Trailboard</a><p>Project boards that work offline.</p></div>
+    <nav aria-label="Footer">
+      <a href="downloads.html">Downloads</a>
+      <a href="guides.html">Setup guides</a>
+      <a href="https://github.com/webluke/trailboard-releases/releases">All releases <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a href="https://github.com/webluke/trailboard-releases/issues">Report an issue <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+    <a class="support" href="https://ko-fi.com/webluke"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21C8 17.4 2 13.5 2 8.3 2 2.2 9 1.6 12 6c3-4.4 10-3.8 10 2.3 0 5.2-6 9.1-10 12.7Z"/></svg>Support on Ko-fi</a>
+  </div>
+</footer>
+</body>
+</html>

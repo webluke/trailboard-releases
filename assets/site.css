@@ -609,6 +609,19 @@ pre:has(> code.language-yaml) { max-height: min(52vh, 31rem) }
   .toc .related { display: none }
 }
 @media (max-width: 700px) {
+  .api-table, .api-table tbody, .api-table tr, .api-table td { display: block; min-width: 0 }
+  .api-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .api-table tr + tr { border-top: 1px solid var(--line) }
+  .api-table td { border: 0; padding: 10px 16px }
+  .api-table td:first-child { background: var(--wash); font-weight: 650; padding-block: 13px }
+  .api-table td:last-child { padding-bottom: 16px }
+  .api-table td + td::before {
+    content: attr(data-column);
+    display: block;
+    color: var(--green);
+    font-weight: 650;
+    margin-bottom: 3px;
+  }
   .topbar { grid-template-columns: 1fr auto; grid-template-rows: 59px 42px }
   .topbar nav { order: 3; justify-content: center; gap: clamp(18px, 7vw, 45px); grid-column: 1/-1 }
   .topbar nav a { font-size: 14px }
