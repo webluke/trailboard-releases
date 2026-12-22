@@ -62,7 +62,8 @@
   <aside class="toc">
     <nav aria-label="On this page">
       <p class="eyebrow">On this page</p>
-      <a href="#upgrade-to-trailboard-111">Upgrade to Trailboard 1.1.1</a>
+      <a href="#upgrade-to-trailboard-112">Upgrade to Trailboard 1.1.2</a>
+      <a href="#check-which-server-is-running">Check which server is running</a>
       <a href="#update-a-desktop-app">Update a desktop app</a>
       <a href="#update-a-phone-or-tablet">Update a phone or tablet</a>
       <a href="#before-changing-the-server">Before changing the server</a>
@@ -74,7 +75,7 @@
       <p class="eyebrow">Quick links</p>
       <a href="downloads.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Trailboard</a>
-      <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.1.1/INSTALL-TrueNAS.md"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <a href="https://github.com/webluke/trailboard-releases/releases/download/v1.1.2/INSTALL-TrueNAS.md"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M5 3h9l5 5v13H5zm9 0v5h5M9 12h6m-6 4h5"/></svg>Offline TrueNAS guide</a>
       <a href="https://github.com/webluke/trailboard-releases/issues"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.2.8-.6v-2.1c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
@@ -86,23 +87,30 @@
       <strong>Updating the API?</strong>
       <p><a href="#before-changing-the-server">Back up your database</a>, then <a href="#pull-an-api-update">pull and apply the new API image</a>.</p>
     </div>
-    <h2 id="upgrade-to-trailboard-111">Upgrade to Trailboard 1.1.1</h2>
+    <h2 id="upgrade-to-trailboard-112">Upgrade to Trailboard 1.1.2</h2>
 <p><strong>Working only on this device?</strong> Install the new app over your existing copy and open your boards.</p>
-<p><strong>Using sync or sharing?</strong> Update the server first. Existing 1.1.0 apps can keep syncing with the 1.1.1 server while you update your other devices. If your server uses the <code>latest</code> tag, keep the current YAML. You still need to pull and apply the update.</p>
+<p><strong>Using sync or sharing?</strong> Update the server first. Existing 1.1 apps can keep syncing while you update your other devices. If your server uses the <code>latest</code> tag, keep the current YAML. You still need to pull and apply the update.</p>
 <ol>
 <li>While the old server is still running, save edits and sync each 1.0 device if you can. Confirm <strong>Synced</strong> and close the apps.</li>
 <li><a href="#before-changing-the-server">Back up the server</a>. Keep your existing data paths, PostgreSQL version and credentials.</li>
 <li><a href="#pull-an-api-update">Update the API</a>. If your TrueNAS YAML uses a numbered API image, switch it once to <code>image: ghcr.io/webluke/trailboard-api:latest</code>. Future stable updates use the same line.</li>
-<li>Check that your server’s <code>/health</code> address returns HTTP 200. <a href="downloads.html">Install the matching apps</a> in place and sync. Open a shared board and check a labeled card on both devices.</li>
+<li>Open <code>/health</code> on your server and check for <code>{"status":"healthy","version":"1.1.2"}</code>. <a href="downloads.html">Install the matching apps</a> in place and sync.</li>
 </ol>
-<p><strong>Already installed the new app?</strong> Keep your app data and leave the device linked. Edits stay local until the server is updated. After the update, choose <strong>Sync now</strong>. If you use an agent, it can now <a href="agent-api.html">read and move cards</a> through <code>/api/sync</code> without a query string.</p>
+<p><strong>Already installed the new app?</strong> Keep your app data and leave the device linked. If sync was waiting for the server upgrade, choose <strong>Sync now</strong> after the update.</p>
 <p><strong>Coming from 1.0?</strong> Update all linked apps before resuming shared work. First launch converts old card labels into project labels. For a rollback, restore the matching pre-upgrade database backup and app data together. Reverting just the image cannot undo a database migration.</p>
+<h2 id="check-which-server-is-running">Check which server is running</h2>
+<p>Open the <strong>Settings</strong> gear in a connected workspace. <strong>Server version</strong> appears at the bottom of the menu and under <strong>Workspace account</strong>. Reopen Settings after an update to check again. Local-only workspaces skip this check.</p>
+<ul>
+<li><strong>Not reported</strong> means the health check succeeded with an empty response. Servers through 1.1.1 use this format.</li>
+<li><strong>Unavailable</strong> means the app couldn’t read the version. Open <code>/health</code> on the server to check its response.</li>
+</ul>
+<p><img alt="The Settings menu shows Server version below Workspace account" class="screen" height="640" loading="lazy" src="images/server-version-phone.png" width="360"/></p>
 <h2 id="update-a-desktop-app">Update a desktop app</h2>
 <p><strong>Settings → Updates</strong> shows your version and the last successful check. Choose <strong>Check now</strong> or leave <strong>Check daily on GitHub</strong> on. The app checks every 24 hours while it’s running. GitHub receives a network request including your IP address. Your boards, server address and account details stay out of the request.</p>
 <p><img alt="Desktop software updates with the daily check enabled" class="screen" height="800" loading="lazy" src="images/updates.png" width="1200"/></p>
 <p>When a new version is available, choose <strong>Review</strong> and read the release notes. You can dismiss the notice and keep working. Downloading and installing require your approval. Trailboard checks the manifest signature and the file checksum before opening any installer.</p>
 <ul>
-<li><strong>Windows MSI</strong> — Choose <strong>Install and close</strong>. Reopen Trailboard from Start when setup finishes.</li>
+<li><strong>Windows MSI</strong> — Choose <strong>Install and reopen</strong>. In 1.1.1 and earlier, the button says <strong>Install and close</strong>. Installers through 1.1.1 require you to reopen Trailboard from <strong>Start → All apps</strong>. Newer installers reopen it automatically after a successful update. If you run a newer MSI again, choose <strong>Repair</strong> to restore its Start shortcut.</li>
 <li><strong>Debian package</strong> — Choose <strong>Install update</strong> and approve any system prompt from PackageKit. If the package manager cannot finish, open the verified package in your software installer. Then restart Trailboard.</li>
 <li><strong>Mac</strong> — An app in Applications can update in place when macOS approves it and your account has write access. For this ad hoc build, expect Finder to open the disk image. Quit Trailboard and drag the new app into Applications. <a href="https://support.apple.com/en-us/102445" rel="noreferrer">Read Apple’s guidance</a> if macOS blocks it.</li>
 <li><strong>Portable ZIP or tar.gz</strong> — Choose <strong>Download archive</strong>, close the old app and extract the new copy into a fresh folder.</li>
@@ -129,14 +137,15 @@ docker exec "$db" pg_dump -U postgres -d trailboard -Fc &gt; "$dump" &amp;&amp;
   docker exec "$test_db" psql -U postgres -d restore_test -c 'SELECT count(*) FROM "Users"'
 </code></pre>
 <h3 id="pull-an-api-update">Pull an API update</h3>
-<p><strong>Updating from 1.1.0?</strong> Pull the 1.1.1 API first. Your current 1.1.0 apps can still sync with it. Then update the apps in place. A 1.1.1 app keeps edits locally while connected to an older server. After the server update, select <strong>Sync now</strong>. Server 1.1.1 needs no new database, paths or YAML settings.</p>
-<p><strong>Moving from 1.0 to 1.1.1</strong> requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1.1 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.</p>
+<p><strong>Updating from 1.1.0 or 1.1.1?</strong> Pull and apply the 1.1.2 API first. Your current apps can still sync with it. Keep the same database, paths and credentials. Update the apps in place to see <strong>Server version</strong> in Settings.</p>
+<p><strong>Moving from 1.0 to 1.1.2</strong> requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1.2 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.</p>
 <p>Read the <a href="https://github.com/webluke/trailboard-releases/releases" rel="noreferrer">release notes</a> and take the backup above first. Both install methods use <code>ghcr.io/webluke/trailboard-api:latest</code> for stable releases. Publishing a new image leaves your running server unchanged until you apply the update. Leave PostgreSQL on <code>postgres:17-alpine</code>.</p>
 <p><strong>TrueNAS dashboard</strong></p>
 <ol>
 <li><strong>Switch once if you have a version number.</strong> Under <strong>Apps → Installed → trailboard → Edit</strong>, find <code>services.api.image</code>. Change only that line to <code>image: ghcr.io/webluke/trailboard-api:latest</code> and save. Keep your existing data path, passwords and ports. Skip this step if you already use <code>latest</code>.</li>
 <li><strong>For later releases</strong>, select the installed app and choose <strong>⋮ → Update</strong> under <strong>Application Info</strong> when an <a href="https://apps.truenas.com/managing-apps/managing-installed-apps/#updating-apps" rel="noreferrer">update is available</a>. You can keep the same YAML. If no update appears, check that <a href="https://www.truenas.com/docs/scale/apps/appsscreens/" rel="noreferrer">Docker image update checks</a> are enabled in Apps settings.</li>
-<li>Wait for both services to become healthy. Check <code>/health</code> at your server address and sync a project from an existing device.</li>
+<li>To pull the image manually, open <a href="https://www.truenas.com/docs/scale/25.10/scaleuireference/apps/#pull-image" rel="noreferrer">Apps → Configuration → Manage Container Images → Pull Image</a>. Enter <code>ghcr.io/webluke/trailboard-api</code> as the image name and <code>latest</code> as the tag. After the pull finishes, stop and start the installed Trailboard app.</li>
+<li>Wait for both services to become healthy. Visit <code>/health</code> at your server address and check the <code>version</code> field. TrueNAS can display <code>v1.0.0</code> for the custom app even after an API update. In a connected Trailboard workspace, reopen <strong>Settings</strong> to check the running server version, then sync a project.</li>
 </ol>
 <p><strong>Docker Compose from the shell</strong> — Run in the original dataset for a shell-managed install. Set <code>file=server/compose-tunnel.local.yaml</code> if using the bundled tunnel. If you previously pinned the API, change its image to <code>ghcr.io/webluke/trailboard-api:latest</code> once to follow stable releases.</p>
 <pre tabindex="0"><code class="language-bash">file=server/compose.local.yaml

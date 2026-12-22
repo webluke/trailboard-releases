@@ -87,7 +87,7 @@
   </aside>
   <article class="prose" aria-label="API reference instructions">
     <div class="notice">
-      <strong>Trailboard server 1.1.1</strong>
+      <strong>Trailboard server 1.1.2</strong>
       <p>Looking for boards or cards? <a href="#read-the-workspace">Read the workspace</a> in one request, then <a href="#write-changes">send only the rows you change</a>. For copyable prompts and secure pairing, use the <a href="agent-api.html">agent guide</a>.</p>
       <div class="actions">
         <a class="button primary" href="openapi.json" download><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -119,8 +119,8 @@
 <tbody>
 <tr>
 <td data-column="Operation"><code>GET /health</code></td>
-<td data-column="Input and access">Public. Checks PostgreSQL connectivity.</td>
-<td data-column="Success">200 empty, or 503 when unavailable.</td>
+<td data-column="Input and access">Public. Checks PostgreSQL connectivity and reports the running API version.</td>
+<td data-column="Success">200 <code>{"status":"healthy","version":"1.1.2"}</code>. A database outage returns 503 with <code>version</code> in the problem details.</td>
 </tr>
 <tr>
 <td data-column="Operation"><code>POST /api/auth/redeem</code></td>
@@ -149,6 +149,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>Check the HTTP status first. Servers through 1.1.1 return an empty body on a successful health check. An empty 200 means the server is ready and its version is unknown.</p>
 <p>On a fresh deployment, the first admin’s 12-character setup code appears in the API startup logs. It has no time limit and rotates on restart until claimed. Admin invitations and resets use eight characters and expire in 30 minutes. Personal device links use eight characters. Codes are single-use. Hyphens, whitespace and letter case are ignored. Send at most 64 characters before normalization. Invalid, expired and used codes return 400. All new sign-ins share a budget of 30 attempts, replenished by one every 10 seconds. Stop on 429 and wait.</p>
 <ul>
 <li><code>DeviceAccess</code> contains <code>deviceKey</code>, <code>profile</code> (an <code>AccountProfile</code>) and <code>firstSetup</code> (boolean). Use the complete key, including its prefix. It survives restarts and has no scheduled expiry.</li>
@@ -408,7 +409,7 @@ Members Coffee Gift Cart Code Device Tool Edit Palette Done
 </tr>
 </tbody>
 </table></div>
-<p><strong>Update the server first.</strong> The 1.1.1 server always uses the schema with colors, icons and labels. It accepts existing 1.1.0 apps. New apps keep local edits while waiting for an older server to be updated. <a href="updates.html">Update instructions</a></p>
+<p><strong>Update the server first.</strong> Servers since 1.1.1 use the sync schema with colors, icons and labels by default. Existing 1.1.0 apps can still sync. <a href="updates.html">Update instructions</a></p>
 <p>The public <a href="openapi.json">OpenAPI file</a> describes all production operations. Development builds additionally serve their generated schema at <code>/openapi/v1.json</code>. Production servers leave that development route disabled.</p>
 
     <nav class="next-guide" aria-label="Continue reading">

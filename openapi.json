@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trailboard API",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "description": "Set the base URL to your own HTTPS server before using a device key. A key has the full access of its account. Use a separate non-admin account for agents."
   },
   "servers": [
@@ -17,12 +17,19 @@
         "tags": [
           "Health"
         ],
-        "summary": "Check API readiness",
-        "description": "Checks that the API can reach PostgreSQL. Returns 503 during a database outage.",
+        "summary": "Check API readiness and version",
+        "description": "Returns the running API version and healthy status when PostgreSQL is reachable. A database outage returns 503 with the version in the problem details.",
         "operationId": "Health",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
           },
           "503": {
             "description": "Service Unavailable",
@@ -1182,6 +1189,22 @@
           },
           "firstSetup": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HealthResponse": {
+        "required": [
+          "status",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
           }
         },
         "additionalProperties": false

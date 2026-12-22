@@ -1,6 +1,6 @@
 # Trailboard HTTP API
 
-Trailboard server 1.1.1 · [OpenAPI JSON](https://trailboard.webluke.net/openapi.json) · [Agent guide](https://trailboard.webluke.net/agent-api.md) · [Token setup](https://trailboard.webluke.net/agent-api.html)
+Trailboard server 1.1.2 · [OpenAPI JSON](https://trailboard.webluke.net/openapi.json) · [Agent guide](https://trailboard.webluke.net/agent-api.md) · [Token setup](https://trailboard.webluke.net/agent-api.html)
 
 ## Requests and permissions
 
@@ -22,12 +22,14 @@ Use `Content-Type: application/json` for JSON bodies. Field names are case-sensi
 
 | Operation | Input and access | Success |
 | --- | --- | --- |
-| `GET /health` | Public. Checks PostgreSQL connectivity. | 200 empty, or 503 when unavailable. |
+| `GET /health` | Public. Checks PostgreSQL connectivity and reports the running API version. | 200 `{"status":"healthy","version":"1.1.2"}`. A database outage returns 503 with `version` in the problem details. |
 | `POST /api/auth/redeem` | Public. Send `{"code":"<single-use-code>"}` once. | 200 `DeviceAccess`. The device key is returned only here. |
 | `GET /api/auth/me` | Linked device. No body. | 200 `AccountProfile`. Use `stamp.id` for new cards. |
 | `PUT /api/auth/me` | Both `username` and `displayName` are required. | 200 updated `AccountProfile`. A taken username returns 409. |
 | `POST /api/auth/device-code` | No body. Request a link for another device on the same account. Replaces older personal link codes. | 200 `AccessCode` valid for 10 minutes. |
 | `DELETE /api/auth/device` | No body. Revoke the key used for this request. | 204 empty. Discard the local key. This does not erase local files. |
+
+Check the HTTP status first. Servers through 1.1.1 return an empty body on a successful health check. An empty 200 means the server is ready and its version is unknown.
 
 On a fresh deployment, the first admin’s 12-character setup code appears in the API startup logs. It has no time limit and rotates on restart until claimed. Admin invitations and resets use eight characters and expire in 30 minutes. Personal device links use eight characters. Codes are single-use. Hyphens, whitespace and letter case are ignored. Send at most 64 characters before normalization. Invalid, expired and used codes return 400. All new sign-ins share a budget of 30 attempts, replenished by one every 10 seconds. Stop on 429 and wait.
 
@@ -153,6 +155,6 @@ Check the status before reading the body. An error can have an empty body or a p
 | 429 | Wait before trying another code. Linked devices can still sync. |
 | 503 | Check the API and database health before retrying. |
 
-**Update the server first.** The 1.1.1 server always uses the schema with colors, icons and labels. It accepts existing 1.1.0 apps. New apps keep local edits while waiting for an older server to be updated. [Update instructions](https://trailboard.webluke.net/updates.html)
+**Update the server first.** Servers since 1.1.1 use the sync schema with colors, icons and labels by default. Existing 1.1.0 apps can still sync. [Update instructions](https://trailboard.webluke.net/updates.html)
 
 The public [OpenAPI file](https://trailboard.webluke.net/openapi.json) describes all production operations. Development builds additionally serve their generated schema at `/openapi/v1.json`. Production servers leave that development route disabled.
