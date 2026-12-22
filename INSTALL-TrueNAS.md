@@ -3,7 +3,7 @@
 This guide is for an x86-64 TrueNAS SCALE system using Docker (24.10 or newer). The two services are the [Trailboard API image](https://github.com/users/webluke/packages/container/package/trailboard-api) and PostgreSQL 17. You can add a Cloudflare connector for remote access. The board runs in the desktop or mobile app. A 404 when visiting the API root in a browser is normal.
 
 - **New server** — [Install via YAML](#install-via-yaml) from the dashboard or use the [archive and shell method](#1-choose-the-storage-location).
-- **Updating a server** — [Pull an API update](#pull-an-api-update). Both install methods use `ghcr.io/webluke/trailboard-api:latest` for stable releases. To stay on the exact API tested for this release, use `ghcr.io/webluke/trailboard-api:1.1.0` instead.
+- **Updating a server** — [Pull an API update](#pull-an-api-update). Both install methods use `ghcr.io/webluke/trailboard-api:latest` for stable releases. To stay on the exact API tested for this release, use `ghcr.io/webluke/trailboard-api:1.1.1` instead.
 - **Adding someone** — An admin can [create an invite](#add-a-user-and-share-a-project) in Trailboard.
 
 ## Install via YAML
@@ -35,14 +35,14 @@ This completes the dashboard installation. The archive instructions below are a 
 2. Open [Trailboard releases](https://github.com/webluke/trailboard-releases/releases) and download **the server archive and SHA256SUMS** from the same release. Copy only these two files into the dataset. The automatic source archives contain the public guides and screenshots. The example mount point is `/mnt/tank/apps/trailboard`. Replace it with your actual path. If you already use SSH on your private network, run this from the download folder on your computer, replacing the username, NAS hostname and path.
 
    ```sh
-   scp Trailboard-1.1.0-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
+   scp Trailboard-1.1.1-server-linux-x64.tar.gz SHA256SUMS admin@truenas.local:/mnt/tank/apps/trailboard/
    ```
 
 3. Open a Bash shell on the NAS with permission to manage Docker and this dataset. Use the same administrator throughout. Verify the archive before extraction. Stop on any error. These commands are for a fresh install.
 
 ```bash
 cd /mnt/tank/apps/trailboard
-archive=Trailboard-1.1.0-server-linux-x64.tar.gz
+archive=Trailboard-1.1.1-server-linux-x64.tar.gz
 awk -v f="$archive" '$2 == f {print}' SHA256SUMS | sha256sum --check - &&
   test ! -e server &&
   (umask 022 && tar --no-same-owner -xzf "$archive") &&
@@ -220,7 +220,9 @@ docker exec "$test_db" createdb -U postgres -O trailboard -T template0 restore_t
 
 ### Pull an API update
 
-**Moving from 1.0 to 1.1** requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.
+**Updating from 1.1.0?** Pull the 1.1.1 API first. Your current 1.1.0 apps can still sync with it. Then update the apps in place. A 1.1.1 app keeps edits locally while connected to an older server. After the server update, select **Sync now**. Server 1.1.1 needs no new database, paths or YAML settings.
+
+**Moving from 1.0 to 1.1.1** requires both the server and the apps. Sync and close 1.0 apps first where possible. Back up the database, update the API, verify its health, then install 1.1.1 on every device. The API and clients convert existing card labels when they open the database. Pending edits stay on the same device until it syncs with the updated API. If an app updated early, leave it installed. A 1.0 server cannot accept the new label or appearance data.
 
 Read the [release notes](https://github.com/webluke/trailboard-releases/releases) and take the backup above first. Both install methods use `ghcr.io/webluke/trailboard-api:latest` for stable releases. Publishing a new image leaves your running server unchanged until you apply the update. Leave PostgreSQL on `postgres:17-alpine`.
 
