@@ -56,8 +56,10 @@ services:
       retries: 20
 
   api:
-    # Follow stable releases. Apply updates from the installed app in TrueNAS.
+    # TrueNAS checks for a stable API on app start or redeploy. A registry outage can block startup.
+    # To opt out, replace latest with a numbered release and change pull_policy to missing.
     image: ghcr.io/webluke/trailboard-api:latest
+    pull_policy: always
     restart: unless-stopped
     depends_on:
       db:

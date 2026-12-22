@@ -305,7 +305,7 @@
     <div>
       <p class="eyebrow">Optional · Linux x64</p>
       <h2>Host your own server</h2>
-      <p>Using TrueNAS and a separate HTTPS proxy? <a href="server.html#install-via-yaml">Copy the YAML</a> into the Apps dashboard. For a shell installation, download the server files and checksums together.</p>
+      <p>Using TrueNAS and a separate HTTPS proxy? <a href="server.html#install-via-yaml">Copy the YAML</a> into the Apps dashboard. It checks for the latest stable API at app start or redeploy. A registry outage can block startup. <a href="updates.html#pull-an-api-update">Pin a release to opt out</a>. For a shell installation, download the server files and checksums together.</p>
       <div class="actions">
         <a class="button primary" href="trailboard.yaml" download><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>TrueNAS YAML</a>
@@ -324,7 +324,7 @@
       <details><summary>API container image</summary>
         <p>The TrueNAS YAML and Compose archive follow stable releases of the public <a href="https://github.com/users/webluke/packages/container/package/trailboard-api">Trailboard API</a>. No registry login is required.</p>
         <pre tabindex="0"><code>ghcr.io/webluke/trailboard-api:latest</code></pre>
-        <p>Keep that tag and <a href="updates.html#pull-an-api-update">apply updates</a> when you’re ready. To stay on the exact version tested with this release, use <code>ghcr.io/webluke/trailboard-api:1.1.2</code>.</p>
+        <p>For <a href="updates.html#pull-an-api-update">automatic pulls on TrueNAS app start</a>, use this tag with <code>pull_policy: always</code>. To stay on the tested release, use <code>ghcr.io/webluke/trailboard-api:1.1.2</code> with <code>pull_policy: missing</code>.</p>
       </details>
     </div>
   </section>

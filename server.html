@@ -95,6 +95,7 @@
     </div>
     <h2 id="install-via-yaml">Install via YAML</h2>
 <p>Use this method for a <strong>fresh TrueNAS SCALE 24.10+ installation</strong> on x86-64 with an existing HTTPS proxy or tunnel on another machine. TrueNAS pulls the public <a href="https://github.com/users/webluke/packages/container/package/trailboard-api" rel="noreferrer">Trailboard API image</a> and PostgreSQL 17. No terminal, server archive, GitHub sign-in or tunnel token is required on the NAS.</p>
+<p><strong>Automatic API updates are on by default.</strong> When TrueNAS starts or redeploys this app, Compose checks GitHub Container Registry for the latest stable API. An outage can prevent startup even with a cached image. To opt out before installing, use a numbered API tag such as <code>ghcr.io/webluke/trailboard-api:1.1.2</code> and change <code>pull_policy: always</code> to <code>pull_policy: missing</code>. <a href="updates.html#pull-an-api-update">How to change an existing app</a></p>
 <ol>
 <li><strong>Choose storage.</strong> Select an Apps pool if prompted. Choose an empty, private location such as <code>/mnt/tank/apps/trailboard</code>. For separate snapshots, create a <strong>Generic</strong> dataset with POSIX permissions under <strong>Datasets</strong> first. Keep it off SMB and NFS shares.</li>
 <li><strong>Open <a href="https://apps.truenas.com/managing-apps/installing-custom-apps/" rel="noreferrer">Apps → Discover Apps → ⋮ → Install via YAML</a></strong> and name the app <code>trailboard</code>. Paste the complete YAML. Replace <code>/mnt/tank/apps/trailboard</code> with your location, keeping the final <code>/postgres</code>.</li>
@@ -159,8 +160,10 @@ services:
       retries: 20
 
   api:
-    # Follow stable releases. Apply updates from the installed app in TrueNAS.
+    # TrueNAS checks for a stable API on app start or redeploy. A registry outage can block startup.
+    # To opt out, replace latest with a numbered release and change pull_policy to missing.
     image: ghcr.io/webluke/trailboard-api:latest
+    pull_policy: always
     restart: unless-stopped
     depends_on:
       db:
@@ -199,7 +202,7 @@ services:
 <li>Visit <code>https://boards.example.com/health</code> using your hostname. Expect HTTP 200 with <code>status</code> set to <code>healthy</code> and <code>version</code> showing the running API release. Under <strong>Apps → Installed → trailboard → Workloads</strong>, open <strong>api → View Logs</strong> and find the latest <strong>Trailboard first admin code</strong>. Keep this 12-character code private. An API restart replaces an unused code.</li>
 <li>In Trailboard, open <strong>Settings → Workspace account</strong>, enter the base address <code>https://boards.example.com</code> and the code, then choose <strong>Connect</strong>. Choose your username and display name. Use <strong>Server users</strong> to invite others.</li>
 </ol>
-<p><strong>Backups and updates.</strong> Keep the entire <code>postgres</code> folder together, including <code>pgdata</code>, <code>db-admin</code> and <code>db-app</code>. For a cold backup, stop the app in TrueNAS, snapshot the dataset, start the app and replicate the snapshot to separate storage. The YAML follows stable API releases. When TrueNAS detects an update, select <strong>Apps → Installed → trailboard → ⋮ → Update</strong>. Keep the storage path, network settings and PostgreSQL major version unchanged. <a href="updates.html#pull-an-api-update">See the update steps</a>.</p>
+<p><strong>Backups and updates.</strong> Keep the entire <code>postgres</code> folder together, including <code>pgdata</code>, <code>db-admin</code> and <code>db-app</code>. For a cold backup, stop the app in TrueNAS, snapshot the dataset, start the app and replicate the snapshot to separate storage. Starting the app can install a newer API. Read the <a href="updates.html#pull-an-api-update">update steps</a> before stopping it.</p>
 <p><strong>Coming from 1.0?</strong> Sync each device first if possible and close Trailboard. Make the backup above, switch your existing API to <code>ghcr.io/webluke/trailboard-api:latest</code> once, then update each app in place. Keep the current PostgreSQL volume and credentials. The first start converts card labels automatically. See the <a href="updates.html">upgrade guide</a> before rolling back.</p>
 <p>This completes the dashboard installation. The archive instructions below are a separate setup method.</p>
 <h2 id="linux-docker-compose">Linux Docker Compose</h2>
